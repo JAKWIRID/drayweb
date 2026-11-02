@@ -1,2302 +1,749 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Indra Wiryawan Muazam - Portofolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* ========== RESET & VARIABEL ========== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            --bg-dark: #05070a;
-            --bg-card: rgba(15, 23, 42, 0.7);
-            --primary: #00d4ff;
-            --primary-glow: rgba(0, 212, 255, 0.3);
-            --secondary: #0077ff;
-            --text-main: #e2e8f0;
-            --text-muted: #94a3b8;
-            --border-color: rgba(0, 212, 255, 0.2);
-            --font-sans: 'Inter', sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-        }
-
-        body {
-            font-family: var(--font-sans);
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            overflow-x: hidden;
-            line-height: 1.6;
-            background-image: radial-gradient(circle at 10% 20%, rgba(0, 119, 255, 0.05) 0%, transparent 40%),
-                              radial-gradient(circle at 90% 80%, rgba(0, 212, 255, 0.05) 0%, transparent 40%);
-            background-attachment: fixed;
-        }
-
-        /* Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-dark); }
-        ::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
-
- /* ========== LOADING SCREEN (BULAT-BULAT BERGERAK) ========== */
-#loading-screen {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100vh;
-    background: radial-gradient(circle at 50% 50%, #0a1428 0%, #05070a 70%);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-    overflow: hidden;
-    transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 1s ease;
-}
-
-#loading-screen.hidden {
-    transform: translateY(-100%);
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* ==== ORB CAHAYA BESAR (Background Blur) ==== */
-.loader-orb {
-    position: absolute;
-    width: 600px;
-    height: 600px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(0, 212, 255, 0.18) 0%, rgba(0, 119, 255, 0.08) 40%, transparent 70%);
-    filter: blur(50px);
-    animation: orbPulse 5s ease-in-out infinite;
-    z-index: 0;
-    pointer-events: none;
-}
-
-@keyframes orbPulse {
-    0%, 100% { transform: scale(1); opacity: 0.6; }
-    50% { transform: scale(1.4); opacity: 1; }
-}
-
-/* ==== BULAT-BULAT KECIL BERGERAK (PARTIKEL) ==== */
-.particle {
-    position: absolute;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #ffffff, var(--primary) 40%, var(--secondary) 100%);
-    box-shadow: 
-        0 0 8px var(--primary),
-        0 0 16px var(--primary),
-        0 0 30px rgba(0, 212, 255, 0.6);
-    z-index: 3;
-    opacity: 0;
-    animation: floatParticle 8s ease-in-out infinite, fadeParticle 3s ease-in-out infinite;
-}
-
-/* Ukuran bervariasi agar terlihat natural */
-.particle:nth-child(1)  { width: 6px;  height: 6px;  top: 15%; left: 12%;  animation-delay: 0s,   0s; }
-.particle:nth-child(2)  { width: 4px;  height: 4px;  top: 25%; left: 80%;  animation-delay: 1.2s, 0.5s; }
-.particle:nth-child(3)  { width: 8px;  height: 8px;  top: 70%; left: 18%;  animation-delay: 2.1s, 1s; }
-.particle:nth-child(4)  { width: 5px;  height: 5px;  top: 80%; left: 75%;  animation-delay: 0.5s, 1.5s; }
-.particle:nth-child(5)  { width: 7px;  height: 7px;  top: 10%; left: 45%;  animation-delay: 3s,   2s; }
-.particle:nth-child(6)  { width: 3px;  height: 3px;  top: 88%; left: 50%;  animation-delay: 1.8s, 0.8s; }
-.particle:nth-child(7)  { width: 6px;  height: 6px;  top: 45%; left: 5%;   animation-delay: 2.5s, 1.8s; }
-.particle:nth-child(8)  { width: 5px;  height: 5px;  top: 55%; left: 92%;  animation-delay: 0.9s, 2.2s; }
-.particle:nth-child(9)  { width: 4px;  height: 4px;  top: 5%;  left: 65%;  animation-delay: 3.2s, 1.2s; }
-.particle:nth-child(10) { width: 7px;  height: 7px;  top: 92%; left: 30%;  animation-delay: 1.5s, 0.3s; }
-.particle:nth-child(11) { width: 3px;  height: 3px;  top: 35%; left: 25%;  animation-delay: 2.8s, 2.5s; }
-.particle:nth-child(12) { width: 5px;  height: 5px;  top: 60%; left: 60%;  animation-delay: 0.3s, 1.7s; }
-.particle:nth-child(13) { width: 6px;  height: 6px;  top: 20%; left: 35%;  animation-delay: 3.5s, 0.6s; }
-.particle:nth-child(14) { width: 4px;  height: 4px;  top: 75%; left: 45%;  animation-delay: 1.1s, 2.8s; }
-.particle:nth-child(15) { width: 8px;  height: 8px;  top: 40%; left: 70%;  animation-delay: 2.3s, 1.4s; }
-.particle:nth-child(16) { width: 3px;  height: 3px;  top: 15%; left: 90%;  animation-delay: 0.7s, 3s; }
-.particle:nth-child(17) { width: 5px;  height: 5px;  top: 85%; left: 10%;  animation-delay: 3.8s, 0.9s; }
-.particle:nth-child(18) { width: 6px;  height: 6px;  top: 50%; left: 40%;  animation-delay: 1.6s, 2.1s; }
-
-/* Animasi gerak mengambang berputar */
-@keyframes floatParticle {
-    0% {
-        transform: translate(0, 0) scale(1);
-    }
-    25% {
-        transform: translate(30px, -40px) scale(1.3);
-    }
-    50% {
-        transform: translate(-20px, -80px) scale(0.9);
-    }
-    75% {
-        transform: translate(40px, -30px) scale(1.2);
-    }
-    100% {
-        transform: translate(0, 0) scale(1);
-    }
-}
-
-/* Animasi opacity agar muncul-hilang seperti bintang */
-@keyframes fadeParticle {
-    0%, 100% { opacity: 0.2; }
-    50% { opacity: 1; }
-}
-
-/* ==== BULAT BESAR MELAYANG DI SEKITAR TEKS ==== */
-.bubble {
-    position: absolute;
-    border-radius: 50%;
-    border: 1px solid rgba(0, 212, 255, 0.3);
-    background: radial-gradient(circle at 30% 30%, rgba(0, 212, 255, 0.15), transparent 70%);
-    box-shadow: 
-        0 0 20px rgba(0, 212, 255, 0.3),
-        inset 0 0 20px rgba(0, 212, 255, 0.1);
-    z-index: 2;
-    animation: bubbleFloat 10s ease-in-out infinite;
-}
-
-.bubble:nth-child(19) { width: 80px;  height: 80px;  top: 12%; left: 8%;   animation-delay: 0s; }
-.bubble:nth-child(20) { width: 60px;  height: 60px;  top: 75%; left: 85%;  animation-delay: 2s; }
-.bubble:nth-child(21) { width: 100px; height: 100px; top: 80%; left: 10%;  animation-delay: 4s; }
-.bubble:nth-child(22) { width: 50px;  height: 50px;  top: 10%; left: 78%;  animation-delay: 1s; }
-.bubble:nth-child(23) { width: 70px;  height: 70px;  top: 45%; left: 88%;  animation-delay: 3s; }
-.bubble:nth-child(24) { width: 45px;  height: 45px;  top: 50%; left: 5%;   animation-delay: 5s; }
-
-@keyframes bubbleFloat {
-    0%, 100% {
-        transform: translate(0, 0) scale(1);
-        opacity: 0.4;
-    }
-    33% {
-        transform: translate(25px, -30px) scale(1.1);
-        opacity: 0.8;
-    }
-    66% {
-        transform: translate(-20px, -60px) scale(0.95);
-        opacity: 0.6;
-    }
-}
-
-/* ==== LINGKARAN ROTASI DI TENGAH (MENGELILINGI TEKS) ==== */
-.loader-ring {
-    position: absolute;
-    border-radius: 50%;
-    border: 1px solid transparent;
-    z-index: 2;
-    pointer-events: none;
-}
-
-.loader-ring.ring-1 {
-    width: 280px; height: 280px;
-    border-top-color: var(--primary);
-    border-right-color: rgba(0, 212, 255, 0.2);
-    animation: spinRing 4s linear infinite;
-    box-shadow: 0 0 25px rgba(0, 212, 255, 0.2);
-}
-
-.loader-ring.ring-2 {
-    width: 360px; height: 360px;
-    border-bottom-color: var(--secondary);
-    border-left-color: rgba(0, 119, 255, 0.2);
-    animation: spinRing 7s linear infinite reverse;
-}
-
-.loader-ring.ring-3 {
-    width: 440px; height: 440px;
-    border-top-color: rgba(0, 212, 255, 0.4);
-    border-right-color: transparent;
-    animation: spinRing 11s linear infinite;
-}
-
-@keyframes spinRing {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-/* ==== TEKS WELCOME (FONT SANS, UKURAN PROPORSIONAL) ==== */
-.loader-text {
-    font-family: var(--font-sans);
-    font-size: 2rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    position: relative;
-    z-index: 10;
-    margin-bottom: 30px;
-    background: linear-gradient(135deg, #00d4ff, #0077ff, #00ffff, #00d4ff);
-    background-size: 300% 300%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: gradientText 3s ease infinite, textGlow 2s ease-in-out infinite alternate;
-    text-align: center;
-    line-height: 1.2;
-}
-
-@keyframes gradientText {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-@keyframes textGlow {
-    from { 
-        filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.4));
-    }
-    to { 
-        filter: drop-shadow(0 0 18px rgba(0, 212, 255, 0.9)) drop-shadow(0 0 35px rgba(0, 119, 255, 0.5));
-    }
-}
-
-/* Kursor berkedip */
-.loader-text::after {
-    content: '_';
-    color: var(--primary);
-    -webkit-text-fill-color: var(--primary);
-    animation: blink 0.8s infinite;
-    margin-left: 3px;
-    font-weight: 400;
-}
-
-@keyframes blink {
-    0%, 50% { opacity: 1; }
-    51%, 100% { opacity: 0; }
-}
-
-/* ==== PROGRESS BAR BULAT (DOT) ==== */
-.loader-bar-container {
-    width: 320px;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 10px;
-    overflow: hidden;
-    position: relative;
-    z-index: 10;
-    border: 1px solid rgba(0, 212, 255, 0.2);
-    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 212, 255, 0.1);
-}
-
-.loader-bar {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--secondary), var(--primary), #00ffff);
-    background-size: 200% 100%;
-    border-radius: 10px;
-    transition: width 0.15s linear;
-    box-shadow: 0 0 12px var(--primary), 0 0 25px var(--secondary);
-    animation: barShimmer 2s linear infinite;
-}
-
-@keyframes barShimmer {
-    0% { background-position: 0% 0%; }
-    100% { background-position: 200% 0%; }
-}
-
-.loader-percent {
-    font-family: var(--font-mono);
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    margin-top: 20px;
-    letter-spacing: 2px;
-    z-index: 10;
-    position: relative;
-    animation: percentPulse 1.5s ease-in-out infinite;
-}
-
-@keyframes percentPulse {
-    0%, 100% { opacity: 0.7; transform: scale(1); }
-    50% { opacity: 1; color: var(--primary); transform: scale(1.05); }
-}
-
-/* ==== RESPONSIVE ==== */
-@media (max-width: 768px) {
-    .loader-text { font-size: 2rem; letter-spacing: 3px; }
-    .loader-orb { width: 400px; height: 400px; }
-    .loader-ring.ring-1 { width: 180px; height: 180px; }
-    .loader-ring.ring-2 { width: 240px; height: 240px; }
-    .loader-ring.ring-3 { width: 300px; height: 300px; }
-    .loader-bar-container { width: 250px; }
-    .bubble { opacity: 0.5; }
-}
-
-@media (max-width: 480px) {
-    .loader-text { font-size: 1.5rem; letter-spacing: 2px; }
-    .loader-orb { width: 280px; height: 280px; }
-    .loader-ring.ring-1 { width: 140px; height: 140px; border-width: 1px; }
-    .loader-ring.ring-2 { width: 190px; height: 190px; border-width: 1px; }
-    .loader-ring.ring-3 { width: 240px; height: 240px; border-width: 1px; }
-    .loader-bar-container { width: 200px; height: 3px; }
-    .loader-percent { font-size: 0.9rem; }
-    .particle { box-shadow: 0 0 6px var(--primary), 0 0 12px var(--primary); }
-}
-
-        /* ========== NAVBAR ========== */
-        nav {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%;
-            padding: 20px 50px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            background: rgba(5, 7, 10, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            transition: all 0.3s ease;
-        }
-
-        .logo {
-            font-family: var(--font-mono);
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary);
-            text-decoration: none;
-            letter-spacing: 1px;
-        }
-
-        .logo span { color: var(--text-main); }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            font-weight: 400;
-            transition: color 0.3s ease;
-            position: relative;
-            font-family: var(--font-mono);
-        }
-
-        .nav-links a:hover, .nav-links a.active {
-            color: var(--primary);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px; left: 0;
-            width: 0; height: 2px;
-            background: var(--primary);
-            transition: width 0.3s ease;
-            box-shadow: 0 0 10px var(--primary);
-        }
-
-        .nav-links a:hover::after, .nav-links a.active::after {
-            width: 100%;
-        }
-
-        .menu-toggle {
-            display: none;
-            font-size: 1.5rem;
-            color: var(--primary);
-            cursor: pointer;
-        }
-
-        /* ========== HERO SECTION ========== */
-        #home {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 100px 50px 50px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            max-width: 1200px;
-            width: 100%;
-            align-items: center;
-        }
-
-        .hero-text {
-            z-index: 2;
-        }
-
-        .hero-text .greeting {
-            font-family: var(--font-mono);
-            color: var(--primary);
-            font-size: 1rem;
-            margin-bottom: 10px;
-            letter-spacing: 2px;
-        }
-
-        .hero-text h1 {
-            font-size: 4.5rem;
-            font-weight: 900;
-            line-height: 1.1;
-            margin-bottom: 10px;
-            background: linear-gradient(135deg, #fff 0%, #a0c4ff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -1px;
-        }
-
-        .hero-text h2 {
-            font-size: 1.5rem;
-            color: var(--primary);
-            font-weight: 600;
-            margin-bottom: 20px;
-            font-family: var(--font-mono);
-        }
-
-        .hero-text p {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            max-width: 500px;
-            margin-bottom: 30px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 12px 28px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: none;
-            font-family: var(--font-sans);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--secondary), var(--primary));
-            color: #fff;
-            box-shadow: 0 4px 15px var(--primary-glow);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px var(--primary-glow);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-            background: rgba(0, 212, 255, 0.05);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 15px;
-        }
-
-        .social-links a {
-            width: 40px; height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            color: var(--primary);
-            border-color: var(--primary);
-            box-shadow: 0 0 15px var(--primary-glow);
-            transform: translateY(-3px);
-        }
-
-        .hero-visual {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 2;
-        }
-
-        .profile-frame {
-            width: 350px;
-            height: 350px;
-            border-radius: 50%;
-            position: relative;
-            background: linear-gradient(135deg, var(--secondary), var(--primary));
-            padding: 4px;
-            box-shadow: 0 0 50px var(--primary-glow);
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .profile-frame img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            filter: grayscale(20%) contrast(1.1);
-            border: 4px solid var(--bg-dark);
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .floating-elements {
-            position: absolute;
-            width: 100%; height: 100%;
-            top: 0; left: 0;
-            pointer-events: none;
-        }
-
-        .float-el {
-            position: absolute;
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            color: var(--primary);
-            background: rgba(0, 212, 255, 0.1);
-            padding: 5px 10px;
-            border-radius: 5px;
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(5px);
-            animation: floatEl 4s ease-in-out infinite;
-        }
-
-        .float-el:nth-child(1) { top: 10%; left: -10%; animation-delay: 0s; }
-        .float-el:nth-child(2) { bottom: 20%; right: -15%; animation-delay: 1s; }
-        .float-el:nth-child(3) { top: 40%; left: -20%; animation-delay: 2s; }
-
-        @keyframes floatEl {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-15px) rotate(5deg); }
-        }
-
-        /* ========== SECTION GENERAL ========== */
-        section {
-            padding: 100px 50px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 50px;
-            text-align: center;
-            position: relative;
-            font-family: var(--font-mono);
-        }
-
-        .section-title span {
-            color: var(--primary);
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 60px; height: 3px;
-            background: linear-gradient(90deg, var(--secondary), var(--primary));
-            margin: 15px auto 0;
-            border-radius: 2px;
-            box-shadow: 0 0 10px var(--primary);
-        }
-
-        /* ========== ABOUT & EDUCATION ========== */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            margin-bottom: 60px;
-        }
-
-        .about-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 15px;
-            padding: 30px;
-            backdrop-filter: blur(10px);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .about-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
-        }
-
-        .about-card h3 {
-            color: var(--primary);
-            font-family: var(--font-mono);
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-        }
-
-        .about-card p, .about-card li {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 8px;
-        }
-
-        .about-card ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .about-card ul li::before {
-            content: '▹';
-            color: var(--primary);
-            margin-right: 8px;
-        }
-
-        .placeholder-img {
-            width: 100%;
-            height: 200px;
-            background: rgba(0, 212, 255, 0.05);
-            border: 1px dashed var(--border-color);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            margin-top: 15px;
-            overflow: hidden;
-        }
-
-        .placeholder-img img {
-            width: 100%; height: 100%; object-fit: cover;
-        }
-
-        /* Organisasi */
-        .org-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .org-card {
-            background: rgba(15, 23, 42, 0.5);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-            transition: all 0.3s ease;
-            cursor: default;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .org-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .org-card:hover::before { left: 100%; }
-
-        .org-card:hover {
-            border-color: var(--primary);
-            transform: scale(1.03);
-            box-shadow: 0 0 20px var(--primary-glow);
-        }
-
-        .org-card i {
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-
-        .org-card h4 {
-            font-size: 1rem;
-            margin-bottom: 5px;
-        }
-
-        .org-card p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-family: var(--font-mono);
-        }
-
-        /* Mind Mapping Perjalanan Pendidikan */
-        .mindmap-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0;
-            margin-top: 40px;
-            position: relative;
-            padding: 20px 0;
-        }
-
-        .mindmap-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-            width: 100%;
-            max-width: 500px;
-        }
-
-        .mindmap-box {
-            background: var(--bg-card);
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            padding: 20px 30px;
-            text-align: center;
-            width: 100%;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-            z-index: 2;
-            backdrop-filter: blur(10px);
-        }
-
-        .mindmap-box:hover {
-            border-color: var(--primary);
-            box-shadow: 0 0 25px var(--primary-glow);
-            transform: scale(1.02);
-        }
-
-        .mindmap-box h4 {
-            color: var(--primary);
-            font-size: 1.1rem;
-            margin-bottom: 5px;
-            font-family: var(--font-mono);
-        }
-
-        .mindmap-box p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        .mindmap-box .highlight {
-            color: #a0a0a0; /* Abu-abu untuk SKEBHISWA */
-            font-size: 0.8rem;
-            font-style: italic;
-        }
-
-        .mindmap-arrow {
-            width: 2px;
-            height: 40px;
-            background: linear-gradient(to bottom, var(--primary), transparent);
-            position: relative;
-            z-index: 1;
-            animation: arrowPulse 1.5s infinite alternate;
-        }
-
-        .mindmap-arrow::after {
-            content: '▼';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: var(--primary);
-            font-size: 0.8rem;
-            animation: bounceArrow 1s infinite alternate;
-        }
-
-        @keyframes arrowPulse {
-            from { opacity: 0.5; }
-            to { opacity: 1; }
-        }
-
-        @keyframes bounceArrow {
-            from { transform: translateX(-50%) translateY(0); }
-            to { transform: translateX(-50%) translateY(5px); }
-        }
-
-        /* ========== SKILLS ========== */
-        .skills-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            min-height: 500px;
-            margin-top: 40px;
-        }
-
-        .skills-center {
-            width: 120px;
-            height: 120px;
-            background: linear-gradient(135deg, var(--secondary), var(--primary));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            color: #fff;
-            box-shadow: 0 0 50px var(--primary-glow);
-            z-index: 10;
-            animation: brainPulse 2s infinite alternate;
-            position: relative;
-        }
-
-        @keyframes brainPulse {
-            from { box-shadow: 0 0 30px var(--primary-glow); transform: scale(1); }
-            to { box-shadow: 0 0 70px var(--primary), 0 0 100px var(--secondary); transform: scale(1.05); }
-        }
-
-        .skills-orbit {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            pointer-events: none;
-        }
-
-        .skill-item {
-            position: absolute;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 50%;
-            width: 80px;
-            height: 80px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.7rem;
-            font-family: var(--font-mono);
-            color: var(--text-main);
-            transition: all 0.3s ease;
-            pointer-events: auto;
-            cursor: default;
-            backdrop-filter: blur(5px);
-            text-align: center;
-            padding: 5px;
-        }
-
-        .skill-item i {
-            font-size: 1.5rem;
-            margin-bottom: 3px;
-            color: var(--primary);
-        }
-
-        .skill-item:hover {
-            transform: scale(1.2) !important;
-            border-color: var(--primary);
-            box-shadow: 0 0 20px var(--primary-glow);
-            z-index: 20;
-        }
-
-        /* Posisi Orbit */
-        .skill-item:nth-child(1) { top: 5%; left: 20%; animation: orbit1 15s linear infinite; }
-        .skill-item:nth-child(2) { top: 5%; right: 20%; animation: orbit2 18s linear infinite; }
-        .skill-item:nth-child(3) { bottom: 5%; left: 20%; animation: orbit3 20s linear infinite; }
-        .skill-item:nth-child(4) { bottom: 5%; right: 20%; animation: orbit4 16s linear infinite; }
-        .skill-item:nth-child(5) { top: 50%; left: 5%; transform: translateY(-50%); animation: orbit5 22s linear infinite; }
-        .skill-item:nth-child(6) { top: 50%; right: 5%; transform: translateY(-50%); animation: orbit6 14s linear infinite; }
-        .skill-item:nth-child(7) { top: 25%; left: 10%; animation: orbit7 19s linear infinite; }
-        .skill-item:nth-child(8) { top: 25%; right: 10%; animation: orbit8 21s linear infinite; }
-
-        @keyframes orbit1 {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(20px, 20px) rotate(90deg); }
-            50% { transform: translate(0, 40px) rotate(180deg); }
-            75% { transform: translate(-20px, 20px) rotate(270deg); }
-            100% { transform: translate(0, 0) rotate(360deg); }
-        }
-        @keyframes orbit2 {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(-20px, 20px) rotate(-90deg); }
-            50% { transform: translate(0, 40px) rotate(-180deg); }
-            75% { transform: translate(20px, 20px) rotate(-270deg); }
-            100% { transform: translate(0, 0) rotate(-360deg); }
-        }
-        @keyframes orbit3 {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(20px, -20px) rotate(90deg); }
-            50% { transform: translate(0, -40px) rotate(180deg); }
-            75% { transform: translate(-20px, -20px) rotate(270deg); }
-            100% { transform: translate(0, 0) rotate(360deg); }
-        }
-        @keyframes orbit4 {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(-20px, -20px) rotate(-90deg); }
-            50% { transform: translate(0, -40px) rotate(-180deg); }
-            75% { transform: translate(20px, -20px) rotate(-270deg); }
-            100% { transform: translate(0, 0) rotate(-360deg); }
-        }
-        @keyframes orbit5 {
-            0% { transform: translate(0, -50%) rotate(0deg); }
-            25% { transform: translate(40px, -50%) rotate(90deg); }
-            50% { transform: translate(0, -50%) rotate(180deg); }
-            75% { transform: translate(-40px, -50%) rotate(270deg); }
-            100% { transform: translate(0, -50%) rotate(360deg); }
-        }
-        @keyframes orbit6 {
-            0% { transform: translate(0, -50%) rotate(0deg); }
-            25% { transform: translate(-40px, -50%) rotate(-90deg); }
-            50% { transform: translate(0, -50%) rotate(-180deg); }
-            75% { transform: translate(40px, -50%) rotate(-270deg); }
-            100% { transform: translate(0, -50%) rotate(-360deg); }
-        }
-        @keyframes orbit7 {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(30px, 15px) rotate(90deg); }
-            50% { transform: translate(0, 30px) rotate(180deg); }
-            75% { transform: translate(-30px, 15px) rotate(270deg); }
-            100% { transform: translate(0, 0) rotate(360deg); }
-        }
-        @keyframes orbit8 {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(-30px, 15px) rotate(-90deg); }
-            50% { transform: translate(0, 30px) rotate(-180deg); }
-            75% { transform: translate(30px, 15px) rotate(-270deg); }
-            100% { transform: translate(0, 0) rotate(-360deg); }
-        }
-
-        /* ========== PROJECTS ========== */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            margin-top: 40px;
-        }
-
-        .project-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 15px;
-            padding: 25px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            backdrop-filter: blur(10px);
-        }
-
-        .project-card::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 4px; height: 100%;
-            background: linear-gradient(to bottom, var(--secondary), var(--primary));
-            transition: width 0.3s ease;
-        }
-
-        .project-card:hover::after { width: 100%; opacity: 0.05; }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--primary);
-            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.15);
-        }
-
-        .project-card h4 {
-            font-size: 1.2rem;
-            color: var(--primary);
-            margin-bottom: 10px;
-            font-family: var(--font-mono);
-            position: relative;
-            z-index: 2;
-        }
-
-        .project-card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            position: relative;
-            z-index: 2;
-        }
-
-        .project-tag {
-            display: inline-block;
-            background: rgba(0, 212, 255, 0.1);
-            color: var(--primary);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-family: var(--font-mono);
-            margin-top: 10px;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* ========== CONTACT ========== */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 40px;
-        }
-
-        .contact-card {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 20px;
-            text-decoration: none;
-            color: var(--text-main);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .contact-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary);
-            box-shadow: 0 10px 30px var(--primary-glow);
-        }
-
-        .contact-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            flex-shrink: 0;
-        }
-
-        .contact-card .info h4 {
-            font-size: 1rem;
-            margin-bottom: 3px;
-        }
-
-        .contact-card .info p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-family: var(--font-mono);
-        }
-
-        /* Warna platform */
-        .wa .contact-icon { background: rgba(37, 211, 102, 0.15); color: #25D366; }
-        .tg .contact-icon { background: rgba(0, 136, 204, 0.15); color: #0088cc; }
-        .bot .contact-icon { background: rgba(0, 212, 255, 0.15); color: var(--primary); }
-
-        .contact-card:hover .wa-icon { background: #25D366; color: #fff; }
-        .contact-card:hover .tg-icon { background: #0088cc; color: #fff; }
-        .contact-card:hover .bot-icon { background: var(--primary); color: #fff; }
-
-        /* ========== FOOTER ========== */
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            font-family: var(--font-mono);
-        }
-
-        /* ========== RESPONSIVE ========== */
-        @media (max-width: 1024px) {
-            .hero-text h1 { font-size: 3.5rem; }
-            .profile-frame { width: 280px; height: 280px; }
-        }
-
-        @media (max-width: 768px) {
-            nav { padding: 15px 20px; }
-            .nav-links {
-                position: fixed;
-                top: 0; right: -100%;
-                width: 70%; height: 100vh;
-                background: rgba(5, 7, 10, 0.98);
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                gap: 40px;
-                transition: right 0.4s ease;
-                border-left: 1px solid var(--border-color);
-                backdrop-filter: blur(20px);
-            }
-            .nav-links.active { right: 0; }
-            .menu-toggle { display: block; z-index: 1001; }
-            
-            #home { padding: 100px 20px 50px; }
-            .hero-container {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 30px;
-            }
-            .hero-text h1 { font-size: 2.8rem; }
-            .hero-text h2 { font-size: 1.2rem; }
-            .hero-text p { margin: 0 auto 30px; font-size: 1rem; }
-            .hero-buttons { justify-content: center; }
-            .social-links { justify-content: center; }
-            .profile-frame { width: 220px; height: 220px; }
-            
-            section { padding: 60px 20px; }
-            .section-title { font-size: 2rem; }
-            
-            .about-grid { grid-template-columns: 1fr; }
-            
-            .skills-container { min-height: 400px; }
-            .skill-item { width: 60px; height: 60px; font-size: 0.6rem; }
-            .skill-item i { font-size: 1.1rem; }
-            .skills-center { width: 90px; height: 90px; font-size: 2.2rem; }
-            
-            .contact-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 480px) {
-            .hero-text h1 { font-size: 2.2rem; }
-            .profile-frame { width: 180px; height: 180px; }
-            .float-el { font-size: 0.6rem; padding: 3px 6px; }
-            .skill-item { width: 50px; height: 50px; font-size: 0.5rem; }
-            .skill-item i { font-size: 0.9rem; }
-            .skills-center { width: 70px; height: 70px; font-size: 1.8rem; }
-            .mindmap-box { padding: 15px; }
-            .mindmap-box h4 { font-size: 0.95rem; }
-            .mindmap-box p { font-size: 0.8rem; }
-        }
-
- /* ========== MUSIC WIDGET (FLOATING BULAT DRAGGABLE) ========== */
-.music-widget {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    z-index: 9998;
-    width: 60px;
-    height: 60px;
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: none;
-}
-
-.music-toggle {
-    position: relative;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    border: none;
-    background: linear-gradient(135deg, var(--secondary), var(--primary));
-    color: #fff;
-    font-size: 1.3rem;
-    cursor: grab;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 
-        0 0 20px rgba(0, 212, 255, 0.6),
-        0 0 40px rgba(0, 119, 255, 0.3),
-        inset 0 0 15px rgba(255, 255, 255, 0.2);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    z-index: 10;
-}
-
-.music-toggle:hover {
-    transform: scale(1.08);
-    box-shadow: 
-        0 0 30px rgba(0, 212, 255, 0.9),
-        0 0 60px rgba(0, 119, 255, 0.5);
-}
-
-.music-toggle:active { cursor: grabbing; }
-
-.music-toggle.playing {
-    animation: musicPulse 1.5s ease-in-out infinite;
-}
-
-@keyframes musicPulse {
-    0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.6), 0 0 40px rgba(0, 119, 255, 0.3); }
-    50% { box-shadow: 0 0 35px rgba(0, 212, 255, 1), 0 0 70px rgba(0, 119, 255, 0.6); }
-}
-
-/* ==== EFEK NADA BERTERBANGAN (HANYA SAAT PLAYING) ==== */
-.music-notes {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-}
-
-.music-widget.playing .music-notes {
-    opacity: 1;
-}
-
-.music-notes .note {
-    position: absolute;
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: bold;
-    top: 50%;
-    left: 50%;
-    opacity: 0;
-    text-shadow: 
-        0 0 8px rgba(0, 212, 255, 0.9),
-        0 0 15px rgba(0, 119, 255, 0.7);
-    animation: noteFloat 4s ease-out infinite;
-    pointer-events: none;
-}
-
-.music-notes .note:nth-child(1) { animation-delay: 0s;   --tx: -50px; --ty: -80px; }
-.music-notes .note:nth-child(2) { animation-delay: 0.5s; --tx: 45px;  --ty: -70px; }
-.music-notes .note:nth-child(3) { animation-delay: 1s;   --tx: -70px; --ty: -40px; }
-.music-notes .note:nth-child(4) { animation-delay: 1.5s; --tx: 65px;  --ty: -50px; }
-.music-notes .note:nth-child(5) { animation-delay: 2s;   --tx: -40px; --ty: -90px; }
-.music-notes .note:nth-child(6) { animation-delay: 2.5s; --tx: 55px;  --ty: -85px; }
-.music-notes .note:nth-child(7) { animation-delay: 3s;   --tx: -60px; --ty: -60px; }
-.music-notes .note:nth-child(8) { animation-delay: 3.5s; --tx: 75px;  --ty: -35px; }
-
-@keyframes noteFloat {
-    0% {
-        transform: translate(-50%, -50%) scale(0.5);
-        opacity: 0;
-    }
-    20% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-    }
-    100% {
-        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.6);
-        opacity: 0;
-    }
-}
-
-/* ==== PANEL PLAYLIST ==== */
-.music-panel {
-    position: absolute;
-    bottom: 75px;
-    right: 0;
-    width: 320px;
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    background: rgba(10, 15, 25, 0.95);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(0, 212, 255, 0.25);
-    border-radius: 18px;
-    box-shadow: 
-        0 10px 40px rgba(0, 0, 0, 0.6),
-        0 0 30px rgba(0, 212, 255, 0.15);
-    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
-                opacity 0.4s ease,
-                padding 0.4s ease;
-    padding: 0 18px;
-    pointer-events: none;
-    z-index: 5;
-}
-
-.music-panel.open {
-    max-height: 600px;
-    opacity: 1;
-    padding: 18px;
-    pointer-events: auto;
-    overflow-y: auto;
-}
-
-.music-panel::-webkit-scrollbar { width: 5px; }
-.music-panel::-webkit-scrollbar-track { background: transparent; }
-.music-panel::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 10px; }
-
-.music-panel-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(0, 212, 255, 0.15);
-    margin-bottom: 15px;
-    position: relative;
-}
-
-.music-header-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--secondary), var(--primary));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 1rem;
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
-}
-
-.music-header-info h4 {
-    font-size: 0.95rem;
-    color: #fff;
-    margin-bottom: 2px;
-}
-
-.music-header-info p {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    font-family: var(--font-mono);
-}
-
-.music-close {
-    position: absolute;
-    top: 0; right: 0;
-    background: transparent;
-    border: none;
-    color: var(--text-muted);
-    cursor: pointer;
-    font-size: 0.9rem;
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.music-close:hover {
-    background: rgba(0, 212, 255, 0.15);
-    color: var(--primary);
-}
-
-/* Now Playing */
-.music-now-playing {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    background: rgba(0, 212, 255, 0.05);
-    border: 1px solid rgba(0, 212, 255, 0.15);
-    border-radius: 12px;
-    margin-bottom: 15px;
-}
-
-.music-cover {
-    width: 50px;
-    height: 50px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--secondary), var(--primary));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 1.3rem;
-    flex-shrink: 0;
-    overflow: hidden;
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
-}
-
-.music-cover img { width: 100%; height: 100%; object-fit: cover; }
-
-.music-info h5 {
-    font-size: 0.9rem;
-    color: #fff;
-    margin-bottom: 3px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 180px;
-}
-
-.music-info p {
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    font-family: var(--font-mono);
-}
-
-/* Controls */
-.music-controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 15px;
-}
-
-.music-controls button {
-    background: transparent;
-    border: none;
-    color: var(--text-main);
-    font-size: 1rem;
-    cursor: pointer;
-    width: 38px; height: 38px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-}
-
-.music-controls button:hover {
-    background: rgba(0, 212, 255, 0.15);
-    color: var(--primary);
-    transform: scale(1.1);
-}
-
-.music-play-btn {
-    background: linear-gradient(135deg, var(--secondary), var(--primary)) !important;
-    color: #fff !important;
-    width: 48px !important;
-    height: 48px !important;
-    font-size: 1.1rem !important;
-    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
-}
-
-.music-play-btn:hover {
-    transform: scale(1.12) !important;
-    box-shadow: 0 0 30px rgba(0, 212, 255, 0.8) !important;
-}
-
-/* Progress */
-.music-progress {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 15px;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--text-muted);
-}
-
-.music-progress-bar {
-    flex: 1;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-    cursor: pointer;
-    overflow: hidden;
-    position: relative;
-}
-
-.music-progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--secondary), var(--primary));
-    border-radius: 10px;
-    box-shadow: 0 0 10px var(--primary);
-    transition: width 0.1s linear;
-}
-
-/* Playlist */
-.music-playlist h6 {
-    font-size: 0.75rem;
-    color: var(--primary);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-    font-family: var(--font-mono);
-}
-
-.music-playlist ul {
-    list-style: none;
-    max-height: 180px;
-    overflow-y: auto;
-    padding-right: 5px;
-}
-
-.music-playlist ul::-webkit-scrollbar { width: 4px; }
-.music-playlist ul::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 10px; }
-
-.music-playlist li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-}
-
-.music-playlist li:hover {
-    background: rgba(0, 212, 255, 0.08);
-    color: #fff;
-    transform: translateX(3px);
-}
-
-.music-playlist li.active {
-    background: rgba(0, 212, 255, 0.12);
-    color: var(--primary);
-    border-left: 3px solid var(--primary);
-}
-
-.music-playlist li i {
-    font-size: 0.75rem;
-    color: var(--primary);
-    flex-shrink: 0;
-}
-
-.music-playlist li .pl-title {
-    flex: 1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* Responsive */
-@media (max-width: 480px) {
-    .music-widget { bottom: 20px; right: 20px; }
-    .music-toggle { width: 52px; height: 52px; font-size: 1.15rem; }
-    .music-panel {
-        width: calc(100vw - 40px);
-        right: -10px;
-        max-width: 300px;
-    }
-    .music-panel.open { max-height: 70vh; }
-    .music-notes .note { font-size: 12px; }
-}       
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indra Wiryawan Muazam - Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:'<angle>';inherits:true;initial-value:0deg}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{--bg-dark:#05070a;--bg-card:rgba(15,23,42,.7);--primary:#00d4ff;--primary-glow:rgba(0,212,255,.3);--secondary:#0077ff;--text-main:#e2e8f0;--text-muted:#94a3b8;--border-color:rgba(0,212,255,.2);--font-sans:'Inter',sans-serif;--font-mono:'JetBrains Mono',monospace}
+body{font-family:var(--font-sans);background:var(--bg-dark);color:var(--text-main);overflow-x:hidden;line-height:1.6;background-image:radial-gradient(circle at 10% 20%,rgba(0,119,255,.07),transparent 40%),radial-gradient(circle at 90% 80%,rgba(0,212,255,.07),transparent 40%);background-attachment:fixed}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--bg-dark)}::-webkit-scrollbar-thumb{background:var(--secondary);border-radius:10px}::-webkit-scrollbar-thumb:hover{background:var(--primary)}
+body::before{content:'';position:fixed;width:50vmax;height:50vmax;left:-15vmax;top:-15vmax;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.09),transparent 65%);animation:drift 22s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
+@keyframes drift{to{transform:translate(70vw,60vh) scale(1.3)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;flex-shrink:0}
+.ic.f{fill:currentColor;stroke:none}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ===== LOADER HACKER ===== */
+#ld{position:fixed;inset:0;z-index:9999;background:#03060a;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:var(--font-mono);transition:opacity .6s}
+#ld.hidden{opacity:0;pointer-events:none}
+#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+#ld::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.28) 2px 4px),radial-gradient(circle,transparent 40%,rgba(0,0,0,.85));pointer-events:none;z-index:20}
+.hk{position:relative;z-index:5;width:min(560px,92vw);background:rgba(3,10,18,.82);border:1px solid var(--border-color);border-radius:14px;padding:18px 20px 22px;backdrop-filter:blur(6px);box-shadow:0 0 50px var(--primary-glow),inset 0 0 30px rgba(0,212,255,.05);transition:opacity .3s,transform .3s}
+.hk-t{display:flex;align-items:center;gap:8px;color:var(--primary);font-size:.85rem;padding-bottom:12px;border-bottom:1px solid var(--border-color);margin-bottom:12px}
+.hk-t i{margin-left:auto;display:flex;gap:6px}.hk-t i b{width:9px;height:9px;border-radius:50%;background:var(--secondary);opacity:.6}
+.hk-log{height:132px;overflow:hidden;font-size:.78rem;line-height:1.7;color:var(--text-muted);display:flex;flex-direction:column;justify-content:flex-end}
+.hk-log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:ln .25s}
+@keyframes ln{from{opacity:0;transform:translateX(-10px)}}
+.hk-log .ok{color:var(--primary)}.hk-log .wn{color:#7fdcff}
+.pw{font-size:.85rem;color:var(--text-muted);margin:10px 0 4px;letter-spacing:3px}.pw b{color:var(--primary);text-shadow:0 0 10px var(--primary)}
+.loader-text{position:relative;font-family:var(--font-sans);font-size:1.7rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin:10px 0 16px;color:#fff;line-height:1.2}
+.loader-text::before,.loader-text::after{content:attr(data-text);position:absolute;inset:0;overflow:hidden}
+.loader-text::before{color:var(--primary);animation:gl1 1.6s infinite steps(1);transform:translateX(-2px)}
+.loader-text::after{color:var(--secondary);animation:gl2 1.3s infinite steps(1);transform:translateX(2px)}
+@keyframes gl1{0%,100%{clip-path:inset(0 0 100% 0)}20%{clip-path:inset(10% 0 60% 0)}60%{clip-path:inset(55% 0 20% 0)}80%{clip-path:inset(80% 0 2% 0)}}
+@keyframes gl2{0%,100%{clip-path:inset(100% 0 0 0)}30%{clip-path:inset(40% 0 40% 0)}50%{clip-path:inset(0 0 85% 0)}75%{clip-path:inset(70% 0 10% 0)}}
+.loader-bar-container{width:100%;height:5px;background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden;border:1px solid var(--border-color)}
+.loader-bar{height:100%;width:0;background:linear-gradient(90deg,var(--secondary),var(--primary),#0ff);transition:width .15s linear;box-shadow:0 0 12px var(--primary)}
+.loader-percent{margin-top:10px;font-size:.85rem;color:var(--primary);letter-spacing:2px;text-align:right}
+#grant{position:absolute;z-index:6;font-size:clamp(1.6rem,6vw,3.4rem);font-weight:700;color:var(--primary);letter-spacing:6px;text-shadow:0 0 25px var(--primary);opacity:0;pointer-events:none;text-align:center}
+#ld.gr .hk{opacity:0;transform:scale(.9)}
+#ld.gr #grant{animation:grant .8s steps(2) forwards}
+@keyframes grant{0%{opacity:0}20%,70%{opacity:1}35%{opacity:.3}100%{opacity:1}}
+#scare{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:#000;opacity:0;pointer-events:none}
+#scare svg{width:min(70vmin,520px);height:auto;filter:drop-shadow(0 0 40px var(--primary)) drop-shadow(0 0 90px var(--secondary));transform:scale(.1)}
+#ld.sc #scare{opacity:1;animation:shk .09s infinite}
+#ld.sc #scare svg{animation:zm 1.25s cubic-bezier(.5,0,.9,.4) forwards}
+#ld.sc #grant{opacity:0;animation:none}
+@keyframes zm{0%{transform:scale(.1);opacity:0}12%{opacity:1}55%{transform:scale(1.1)}100%{transform:scale(3.4)}}
+@keyframes shk{0%{translate:0 0}25%{translate:-6px 4px}50%{translate:5px -5px}75%{translate:-4px -3px}100%{translate:4px 5px}}
+#flash{position:absolute;inset:0;z-index:12;background:#fff;opacity:0;pointer-events:none}
+#ld.sc #flash{animation:fl 1.25s forwards}
+@keyframes fl{0%{opacity:.9}8%{opacity:0}60%{opacity:0}75%{opacity:.8}100%{opacity:1}}
+.eyeg{animation:eg .5s infinite alternate}@keyframes eg{to{opacity:.55}}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;width:100%;padding:20px 50px;display:flex;justify-content:space-between;align-items:center;z-index:1000;background:rgba(5,7,10,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--border-color);transition:padding .3s,box-shadow .3s}
+nav.sc{padding:12px 50px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.logo{font-family:var(--font-mono);font-size:1.5rem;font-weight:700;color:var(--primary);text-decoration:none;letter-spacing:1px;text-shadow:0 0 14px var(--primary-glow);display:flex;align-items:center;gap:8px}
+.logo span{color:var(--text-main)}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text-muted);font-size:.92rem;transition:color .3s;position:relative;font-family:var(--font-mono);display:flex;align-items:center;gap:7px}
+.nav-links a:hover,.nav-links a.active{color:var(--primary)}
+.nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:var(--primary);transition:width .3s;box-shadow:0 0 10px var(--primary)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.menu-toggle{display:none;font-size:1.6rem;color:var(--primary);cursor:pointer}
+
+/* ===== REVEAL & TILT ===== */
+.rv{opacity:0;translate:0 50px;filter:blur(8px);transition:opacity .9s var(--d,0s) ease,translate .9s var(--d,0s) cubic-bezier(.2,.8,.2,1),scale .9s var(--d,0s) cubic-bezier(.2,.8,.2,1),filter .9s var(--d,0s),transform .3s,box-shadow .3s,border-color .3s,background .3s}
+.rv.rl{translate:-70px 0}.rv.rr{translate:70px 0}.rv.rz{translate:0 0;scale:.82}
+.rv.in{opacity:1;translate:0 0;scale:1;filter:none}
+.tl{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px))}
+.tl:hover{--ty:-6px;border-color:var(--primary);box-shadow:0 15px 40px rgba(0,212,255,.15)}
+
+/* ===== HERO ===== */
+#home{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 50px 50px;position:relative;overflow:hidden}
+.hero-container{display:grid;grid-template-columns:1fr 1fr;gap:50px;max-width:1200px;width:100%;align-items:center}
+.hero-text{z-index:2}
+.greeting{font-family:var(--font-mono);color:var(--primary);font-size:1rem;margin-bottom:10px;letter-spacing:2px;min-height:1.6em}
+.hero-text h1{font-size:4.5rem;font-weight:900;line-height:1.1;margin-bottom:10px;background:linear-gradient(135deg,#fff,#a0c4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px}
+.hero-text h2{font-size:1.5rem;color:var(--primary);font-weight:600;margin-bottom:20px;font-family:var(--font-mono)}
+.hero-text p{color:var(--text-muted);font-size:1.1rem;max-width:500px;margin-bottom:30px}
+.hero-buttons{display:flex;gap:15px;margin-bottom:30px;flex-wrap:wrap}
+.btn{padding:13px 28px;border-radius:50px;text-decoration:none;font-weight:600;font-size:.95rem;cursor:pointer;border:none;font-family:var(--font-sans);display:inline-flex;align-items:center;gap:10px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s,color .3s,background .3s}
+.btn .ic{font-size:1.1em;transition:transform .3s}
+.btn:hover .ic:last-child{transform:translateX(4px)}
+.btn-primary{background:linear-gradient(135deg,var(--secondary),var(--primary));color:#fff;box-shadow:0 4px 15px var(--primary-glow)}
+.btn-primary::before{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn-primary:hover::before{left:130%}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px var(--primary-glow)}
+.btn-outline{background:transparent;color:var(--text-main);border:1px solid var(--border-color)}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary);background:rgba(0,212,255,.05)}
+.social-links{display:flex;gap:15px}
+.social-links a{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;background:var(--bg-card);border:1px solid var(--border-color);color:var(--text-muted);text-decoration:none;transition:all .3s}
+.social-links a:hover{color:var(--primary);border-color:var(--primary);box-shadow:0 0 15px var(--primary-glow);transform:translateY(-4px) scale(1.1)}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;z-index:2;padding:30px;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-20px)}}
+.profile-frame{width:350px;height:350px;border-radius:50%;position:relative;background:linear-gradient(135deg,var(--secondary),var(--primary));padding:4px;box-shadow:0 0 60px var(--primary-glow);transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;cursor:pointer}
+.profile-frame::before{content:'';position:absolute;inset:-16px;border-radius:50%;border:2px dashed rgba(0,212,255,.35);animation:spin 24s linear infinite}
+.pf-fb{position:absolute;inset:4px;border-radius:50%;background:var(--bg-dark);display:grid;place-items:center;font:900 3.4rem var(--font-mono);color:var(--primary);text-shadow:0 0 20px var(--primary)}
+.profile-frame img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:50%;object-fit:cover;filter:grayscale(20%) contrast(1.1);border:4px solid var(--bg-dark);transition:filter .4s}
+.profile-frame:hover img{filter:grayscale(0) contrast(1.1)}
+.pf-glare{position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.3),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
+.profile-frame:hover .pf-glare{opacity:1}
+.floating-elements{position:absolute;inset:0;pointer-events:none;z-index:3}
+.float-el{position:absolute;font-family:var(--font-mono);font-size:.8rem;color:var(--primary);background:rgba(0,212,255,.1);padding:5px 10px;border-radius:5px;border:1px solid var(--border-color);backdrop-filter:blur(5px);animation:fe 4s ease-in-out infinite;white-space:nowrap}
+.float-el:nth-child(1){top:10%;left:-10%}.float-el:nth-child(2){bottom:20%;right:-15%;animation-delay:1s}.float-el:nth-child(3){top:40%;left:-20%;animation-delay:2s}
+@keyframes fe{50%{translate:0 -15px;rotate:5deg}}
+
+/* ===== SECTIONS ===== */
+section{padding:100px 50px;max-width:1200px;margin:0 auto}
+.section-title{font-size:2.5rem;font-weight:700;margin-bottom:50px;text-align:center;font-family:var(--font-mono)}
+.section-title .ic{color:var(--primary);font-size:.8em;margin-right:10px;filter:drop-shadow(0 0 10px var(--primary))}
+.section-title span{color:var(--primary)}
+.section-title::after{content:'';display:block;width:60px;height:3px;background:linear-gradient(90deg,var(--secondary),var(--primary));margin:15px auto 0;border-radius:2px;box-shadow:0 0 10px var(--primary);transition:width .8s .4s}
+.section-title.in::after{width:120px}
+.sub{display:flex;align-items:center;justify-content:center;gap:10px;margin:70px 0 28px;font-family:var(--font-mono);color:var(--primary);font-size:1.25rem}
+
+/* About: bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.about-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:20px;overflow:hidden;backdrop-filter:blur(10px);display:flex;flex-direction:column}
+.about-card.prof{grid-column:span 7}.about-card.stud{grid-column:span 5}
+.media{position:relative;height:230px;overflow:hidden;background:linear-gradient(135deg,rgba(0,119,255,.28),rgba(0,212,255,.08));display:grid;place-items:center;color:var(--primary)}
+.media>.ic{font-size:3rem;opacity:.5}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.media::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(5,7,10,.85),transparent 55%);pointer-events:none}
+.about-card:hover .media img{transform:scale(1.08)}
+.chip{position:absolute;left:18px;bottom:16px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(5,7,10,.7);border:1px solid var(--border-color);backdrop-filter:blur(8px);padding:6px 14px;border-radius:30px;font-family:var(--font-mono);font-size:.82rem;color:var(--primary)}
+.about-card .body{padding:24px 28px 28px}
+.about-card h3{color:var(--primary);font-family:var(--font-mono);margin-bottom:10px;font-size:1.2rem;display:flex;align-items:center;gap:10px}
+.about-card p{color:var(--text-muted);font-size:.95rem}
+.orgs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.org-card{background:linear-gradient(160deg,rgba(0,119,255,.16),rgba(15,23,42,.65));border:1px solid var(--border-color);border-radius:20px;padding:26px 22px;text-align:center;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:6px}
+.org-card::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(0,212,255,.12),transparent);transition:left .7s}
+.org-card:hover::before{left:100%}
+.org-card:hover{border-color:var(--primary);box-shadow:0 0 25px var(--primary-glow);transform:translateY(-6px)}
+.org-ic{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;font-size:1.9rem;color:#fff;background:linear-gradient(135deg,var(--secondary),var(--primary));box-shadow:0 0 25px var(--primary-glow);margin-bottom:8px;transition:rotate .4s}
+.org-card:hover .org-ic{rotate:-8deg}
+.org-card h4{font-size:1.15rem}
+.org-card p{font-size:.88rem;color:var(--text-muted);font-family:var(--font-mono)}
+.org-tag{display:inline-flex;align-items:center;gap:8px;color:var(--primary);font-weight:600;border:1px solid var(--border-color);padding:5px 14px;border-radius:30px;background:rgba(0,212,255,.08);margin-top:6px;font-size:.85rem}
+
+/* Timeline pendidikan */
+.tmln{position:relative;max-width:900px;margin:0 auto}
+.tmln::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;translate:-50%;background:linear-gradient(to bottom,transparent,var(--primary),var(--secondary),transparent);box-shadow:0 0 12px var(--primary)}
+.ti{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;margin-bottom:34px}
+.ti .nd{grid-column:2;width:56px;height:56px;border-radius:50%;margin:auto;display:grid;place-items:center;font-size:1.5rem;color:var(--primary);background:var(--bg-dark);border:2px solid var(--primary);box-shadow:0 0 20px var(--primary-glow);z-index:2;transition:all .3s}
+.ti:hover .nd{background:var(--primary);color:#05070a;scale:1.15}
+.ti .bx{grid-column:1;grid-row:1;background:var(--bg-card);border:1px solid var(--border-color);border-radius:16px;padding:18px 24px;text-align:right;backdrop-filter:blur(10px);transition:all .3s}
+.ti:nth-child(even) .bx{grid-column:3;text-align:left}
+.ti:hover .bx{border-color:var(--primary);box-shadow:0 0 25px var(--primary-glow)}
+.ti.last .bx{border-color:var(--primary);box-shadow:0 0 20px var(--primary-glow)}
+.bx h4{color:var(--primary);font-size:1.02rem;margin-bottom:4px;font-family:var(--font-mono)}
+.bx p{color:var(--text-muted);font-size:.9rem}
+.bx .highlight{color:#a0a0a0;font-size:.8rem;font-style:italic}
+.bx .pr{color:var(--primary);font-weight:600}
+
+/* Skills (orbit) */
+.skills-container{display:flex;justify-content:center;align-items:center;position:relative;min-height:520px;margin-top:40px;--r:190px;animation:spin2 28s linear infinite}
+@keyframes spin2{to{--a:360deg}}
+.skills-center{width:120px;height:120px;background:linear-gradient(135deg,var(--secondary),var(--primary));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:3rem;color:#fff;z-index:10;animation:bp 2s infinite alternate;position:relative}
+@keyframes bp{from{box-shadow:0 0 30px var(--primary-glow);scale:1}to{box-shadow:0 0 70px var(--primary),0 0 100px var(--secondary);scale:1.07}}
+.skills-container::before{content:'';position:absolute;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;border:1px dashed var(--border-color)}
+.skills-orbit{position:absolute;inset:0;pointer-events:none}
+.skill-item{position:absolute;top:50%;left:50%;margin:-40px 0 0 -40px;transform:rotate(calc(var(--i)*45deg + var(--a))) translateX(var(--r)) rotate(calc(var(--i)*-45deg - var(--a)));background:var(--bg-card);border:1px solid var(--border-color);border-radius:50%;width:80px;height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.7rem;font-family:var(--font-mono);pointer-events:auto;cursor:default;backdrop-filter:blur(5px);transition:scale .3s,box-shadow .3s,border-color .3s}
+.skill-item .ic{font-size:1.5rem;margin-bottom:3px;color:var(--primary)}
+.skill-item:hover{scale:1.25;border-color:var(--primary);box-shadow:0 0 22px var(--primary-glow);z-index:20}
+
+/* Projects & contact */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;margin-top:40px}
+.project-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:25px;position:relative;overflow:hidden;backdrop-filter:blur(10px)}
+.project-card::after{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(to bottom,var(--secondary),var(--primary));transition:width .4s,opacity .4s}
+.project-card:hover::after{width:100%;opacity:.07}
+.pi{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;color:var(--primary);background:rgba(0,212,255,.1);border:1px solid var(--border-color);margin-bottom:14px;position:relative;z-index:2;transition:all .3s}
+.project-card:hover .pi{background:var(--primary);color:#05070a;rotate:-8deg;scale:1.1}
+.project-card h4{font-size:1.2rem;color:var(--primary);margin-bottom:10px;font-family:var(--font-mono);position:relative;z-index:2}
+.project-card p{color:var(--text-muted);font-size:.9rem;position:relative;z-index:2}
+.project-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(0,212,255,.1);color:var(--primary);padding:4px 12px;border-radius:20px;font-size:.75rem;font-family:var(--font-mono);margin-top:12px;position:relative;z-index:2}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:40px}
+.contact-card{display:flex;align-items:center;gap:15px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:20px;text-decoration:none;color:var(--text-main)}
+.contact-card:hover{box-shadow:0 10px 30px var(--primary-glow)}
+.contact-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;transition:all .3s}
+.contact-card .info h4{font-size:1rem;margin-bottom:3px}
+.contact-card .info p{font-size:.85rem;color:var(--text-muted);font-family:var(--font-mono)}
+.contact-card>.ic{margin-left:auto;color:var(--text-muted);transition:all .3s}
+.contact-card:hover>.ic{color:var(--primary);translate:4px 0}
+.wa .contact-icon{background:rgba(37,211,102,.15);color:#25D366}.tg .contact-icon{background:rgba(0,136,204,.15);color:#0088cc}.bot .contact-icon{background:rgba(0,212,255,.15);color:var(--primary)}
+.contact-card:hover .wa-icon{background:#25D366;color:#fff}.contact-card:hover .tg-icon{background:#0088cc;color:#fff}.contact-card:hover .bot-icon{background:var(--primary);color:#fff}
+.contact-card:hover .contact-icon{transform:rotate(-8deg) scale(1.1)}
+footer{text-align:center;padding:40px 20px;border-top:1px solid var(--border-color);color:var(--text-muted);font-size:.85rem;font-family:var(--font-mono)}
+
+/* ===== PEMUTAR MUSIK GAYA SPOTIFY (melayang, bisa digeser) ===== */
+.music-widget{position:fixed;bottom:30px;right:30px;z-index:9998;width:60px;height:60px;user-select:none;-webkit-user-select:none}
+.music-toggle{position:relative;width:60px;height:60px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--secondary),var(--primary));color:#fff;font-size:1.4rem;cursor:grab;display:grid;place-items:center;box-shadow:0 0 20px rgba(0,212,255,.6),0 0 40px rgba(0,119,255,.3),inset 0 0 15px rgba(255,255,255,.2);touch-action:none;transition:transform .3s,box-shadow .3s;z-index:10}
+.music-toggle:hover{transform:scale(1.08)}.music-toggle:active{cursor:grabbing}
+.music-toggle.playing{animation:mpulse 1.5s ease-in-out infinite}
+@keyframes mpulse{50%{box-shadow:0 0 35px rgba(0,212,255,1),0 0 70px rgba(0,119,255,.6)}}
+.music-notes{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}
+.music-widget.playing .music-notes{opacity:1}
+.note{position:absolute;left:50%;top:50%;color:var(--primary);font-size:16px;text-shadow:0 0 10px var(--primary);opacity:0;animation:nt 4s ease-out infinite}
+@keyframes nt{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}15%{opacity:1}100%{transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1.3) rotate(25deg);opacity:0}}
+.mp{position:absolute;right:0;bottom:76px;width:min(380px,calc(100vw - 24px));max-height:min(660px,calc(100vh - 110px));overflow-y:auto;border-radius:18px;background:linear-gradient(180deg,rgba(0,119,255,.38),rgba(8,13,24,.97) 280px);border:1px solid var(--border-color);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px var(--primary-glow);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transform:translateY(16px) scale(.96);transform-origin:bottom right;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),visibility .3s;font-family:var(--font-sans)}
+.mp.open{opacity:1;visibility:visible;transform:none}
+.mp.l{right:auto;left:0;transform-origin:bottom left}
+.mp.b{bottom:auto;top:76px;transform-origin:top right}.mp.b.l{transform-origin:top left}
+.mp::-webkit-scrollbar{width:5px}.mp::-webkit-scrollbar-thumb{background:var(--secondary);border-radius:10px}
+.mp-top{display:flex;align-items:center;gap:10px;padding:14px 16px 0;font-size:.82rem;font-weight:600;color:#fff}
+.mp-top .ib{margin-left:auto}
+.mp-cover{width:min(240px,64%);aspect-ratio:1;margin:14px auto 16px;border-radius:12px;overflow:hidden;position:relative;display:grid;place-items:center;font-size:3.5rem;color:#fff;background:linear-gradient(135deg,var(--secondary),var(--primary));box-shadow:0 14px 40px rgba(0,0,0,.6);transition:transform .4s}
+.mp.pl .mp-cover{transform:scale(1.04)}
+.mp-cover img,.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mp-meta{padding:0 22px}
+.mp-meta h5{font-size:1.25rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-meta p{color:var(--text-muted);font-size:.9rem}
+.mp-bar{padding:14px 22px 0}
+.bar{display:flex;align-items:center;gap:10px;width:100%;font-size:.75rem;color:var(--text-muted);font-family:var(--font-mono)}
+.trk{flex:1;height:5px;background:rgba(255,255,255,.18);border-radius:5px;cursor:pointer;position:relative}
+.trk i{display:block;height:100%;width:0;background:#fff;border-radius:5px;position:relative;transition:background .2s}
+.trk:hover i{background:var(--primary)}
+.trk i::after{content:'';position:absolute;right:-6px;top:-4px;width:13px;height:13px;border-radius:50%;background:#fff;opacity:0;transition:opacity .2s}
+.trk:hover i::after{opacity:1}
+.mp-ctl{display:flex;align-items:center;justify-content:center;gap:22px;padding:14px 0 6px}
+.pp{width:54px;height:54px;border-radius:50%;border:0;background:var(--primary);color:#05070a;font-size:1.3rem;cursor:pointer;transition:transform .2s;box-shadow:0 0 25px var(--primary-glow);display:grid;place-items:center}
+.pp:hover{transform:scale(1.08)}
+.ib{background:none;border:0;color:var(--text-muted);font-size:1.15rem;cursor:pointer;transition:color .2s,transform .2s;display:grid;place-items:center;padding:4px}
+.ib:hover{color:#fff;transform:scale(1.1)}.ib.on{color:var(--primary)}
+.mp-vol{display:flex;align-items:center;gap:10px;padding:6px 22px 12px;color:var(--text-muted)}
+.mp-vol .trk{max-width:140px}
+.mp-list{list-style:none;padding:8px 8px 12px;border-top:1px solid var(--border-color)}
+.mp-list h6{font-size:.85rem;color:#fff;padding:4px 12px 8px}
+.mp-list li{display:grid;grid-template-columns:20px 44px 1fr 18px;gap:12px;align-items:center;padding:7px 12px;border-radius:8px;color:var(--text-muted);cursor:pointer;transition:background .2s}
+.mp-list li:hover{background:rgba(255,255,255,.08)}
+.mp-list .n{display:grid;place-items:center;font-size:.8rem}.mp-list .n .ic{display:none;color:#fff}
+.mp-list li:hover .n em,.mp-list li.on .n em{display:none}.mp-list li:hover .n .ic{display:block}
+.mp-list .n em{font-style:normal}
+.cv{width:44px;height:44px;border-radius:6px;background:linear-gradient(135deg,var(--secondary),var(--primary));display:grid;place-items:center;color:#fff;position:relative;overflow:hidden}
+.mi{min-width:0}.mi b{display:block;color:#fff;font-weight:600;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mi small{font-size:.78rem}
+.mp-list li.on .mi b{color:var(--primary)}
+.eq{display:none;gap:2px;align-items:flex-end;height:14px}.mp-list li.on .eq{display:inline-flex}
+.eq s{width:3px;background:var(--primary);height:100%;animation:eq .7s ease-in-out infinite alternate;transform-origin:bottom}
+.eq s:nth-child(2){animation-delay:.2s}.eq s:nth-child(3){animation-delay:.4s}
+.mp:not(.pl) .eq s{animation-play-state:paused}
+@keyframes eq{from{transform:scaleY(.2)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:99999}
+
+@media(max-width:1024px){.hero-text h1{font-size:3.5rem}.profile-frame{width:280px;height:280px}.about-card.prof,.about-card.stud{grid-column:span 12}.nav-links{gap:18px}}
+@media(max-width:768px){
+nav,nav.sc{padding:15px 20px}
+.nav-links{position:fixed;top:0;right:-100%;width:70%;height:100vh;background:rgba(5,7,10,.98);flex-direction:column;justify-content:center;align-items:center;gap:36px;transition:right .4s;border-left:1px solid var(--border-color);backdrop-filter:blur(20px)}
+.nav-links.active{right:0}.menu-toggle{display:block;z-index:1001}
+#home{padding:100px 20px 50px}
+.hero-container{grid-template-columns:1fr;text-align:center;gap:30px}
+.hero-text h1{font-size:2.8rem}.hero-text h2{font-size:1.2rem}.hero-text p{margin:0 auto 30px;font-size:1rem}
+.hero-buttons,.social-links{justify-content:center}
+.profile-frame{width:220px;height:220px}
+section{padding:60px 20px}.section-title{font-size:1.8rem}
+.org-tag{margin-left:0}
+.tmln::before{left:28px}
+.ti{grid-template-columns:56px 1fr;gap:14px}
+.ti .nd{grid-column:1;margin:0;width:48px;height:48px}.ti .bx,.ti:nth-child(even) .bx{grid-column:2;text-align:left}
+.skills-container{min-height:420px;--r:130px}.skill-item{width:60px;height:60px;margin:-30px 0 0 -30px;font-size:.6rem}.skill-item .ic{font-size:1.1rem}
+.skills-center{width:90px;height:90px;font-size:2.2rem}
+.contact-grid{grid-template-columns:1fr}
+.orgs{grid-template-columns:1fr}
+.loader-text{font-size:1.25rem}}
+@media(max-width:480px){
+.hero-text h1{font-size:2.2rem}.profile-frame{width:190px;height:190px}.float-el{font-size:.6rem;padding:3px 6px}
+.skills-container{--r:112px}.skill-item{width:50px;height:50px;margin:-25px 0 0 -25px;font-size:.5rem}.skill-item .ic{font-size:.9rem}.skills-center{width:70px;height:70px;font-size:1.8rem}
+.media{height:180px}
+.mp,.mp.l{position:fixed;left:12px;right:12px;width:auto;bottom:96px}.mp.b{bottom:auto;top:80px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 
-    <!-- LOADING SCREEN -->
-<!-- LOADING SCREEN -->
-<div id="loading-screen">
-    <!-- Orb cahaya besar di belakang -->
-    <div class="loader-orb"></div>
-    
-    <!-- Lingkaran rotasi di sekitar teks -->
-    <div class="loader-ring ring-1"></div>
-    <div class="loader-ring ring-2"></div>
-    <div class="loader-ring ring-3"></div>
-    
-    <!-- Bulat-bulat kecil bergerak (partikel) - 18 buah -->
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    
-    <!-- Bulat-bulat besar melayang (bubble) - 6 buah -->
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    
-    <!-- Teks Welcome -->
-    <div class="loader-text" id="loader-welcome">Hi. Welcome</div>
-    
-    <!-- Progress Bar -->
-    <div class="loader-bar-container">
-        <div class="loader-bar" id="loader-bar"></div>
+<!-- SPRITE IKON (bawaan, tanpa CDN) -->
+<svg class="sprite" aria-hidden="true">
+<symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+<symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+<symbol id="i-html" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m10 13-2 2 2 2"/><path d="m14 17 2-2-2-2"/></symbol>
+<symbol id="i-pal" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+<symbol id="i-brace" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2M14 2v2M6 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
+<symbol id="i-shuf" viewBox="0 0 24 24"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></symbol>
+<symbol id="i-rep" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+<symbol id="i-skull" viewBox="0 0 24 24"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M8 20v2h8v-2"/><path d="M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+</svg>
+
+<canvas id="fx"></canvas>
+
+<!-- LOADING: HACKER -->
+<div id="ld">
+    <canvas id="rain"></canvas>
+    <div class="hk">
+        <div class="hk-t"><svg class="ic"><use href="#i-term"/></svg>root@dray:~# <span id="hkCmd"></span><i><b></b><b></b><b></b></i></div>
+        <div class="hk-log" id="hkLog"></div>
+        <div class="pw">PASSWORD: <b id="pw">••••••••</b></div>
+        <div class="loader-text" id="loader-welcome" data-text="Hi. Welcome">Hi. Welcome</div>
+        <div class="loader-bar-container"><div class="loader-bar" id="loader-bar"></div></div>
+        <div class="loader-percent" id="loader-percent">0%</div>
     </div>
-    <div class="loader-percent" id="loader-percent">0%</div>
+    <div id="grant">&gt; ACCESS GRANTED</div>
+    <div id="scare">
+        <svg viewBox="0 0 300 360" aria-hidden="true">
+            <path d="M18 360C6 200 38 36 150 14c112 22 144 186 132 346Z" fill="#05070a" stroke="#0b2a40" stroke-width="3"/>
+            <path d="M52 360C46 230 70 80 150 52c80 28 104 178 98 308Z" fill="#02040a"/>
+            <path d="M78 118C78 62 222 62 222 118c4 90-20 178-72 196-52-18-76-106-72-196Z" fill="#e8f7ff"/>
+            <path d="M92 150Q80 200 104 262M208 150Q220 200 196 262" stroke="#9cc6d8" stroke-width="3" fill="none"/>
+            <path d="M92 128Q118 104 142 130M208 128Q182 104 158 130" stroke="#05070a" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M96 146Q118 130 140 148Q118 160 96 146ZM204 146Q182 130 160 148Q182 160 204 146Z" fill="#05070a"/>
+            <circle class="eyeg" cx="118" cy="146" r="6" fill="#00d4ff"/><circle class="eyeg" cx="182" cy="146" r="6" fill="#00d4ff"/>
+            <path d="M150 156 145 202Q150 208 155 202" stroke="#9cc6d8" stroke-width="3" fill="none"/>
+            <path d="M104 226Q128 208 150 222Q172 208 196 226Q172 240 150 232Q128 240 104 226Z" fill="#05070a"/>
+            <path d="M106 244Q150 286 194 244" stroke="#05070a" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M136 268Q150 308 164 268Q150 278 136 268Z" fill="#05070a"/>
+            <path d="M70 60L150 14 230 60" stroke="#00d4ff" stroke-width="2" fill="none" opacity=".6"/>
+        </svg>
+    </div>
+    <div id="flash"></div>
 </div>
 
-    <!-- NAVBAR -->
-    <nav>
-        <a href="#home" class="logo">Dray<span>.</span></a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home" class="active">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div class="menu-toggle" id="menuToggle">
-            <i class="fas fa-bars"></i>
-        </div>
-    </nav>
+<!-- NAVBAR -->
+<nav id="nav">
+    <a href="#home" class="logo"><svg class="ic"><use href="#i-term"/></svg><span style="color:var(--primary)">Dray</span><span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active"><svg class="ic"><use href="#i-home"/></svg>Home</a></li>
+        <li><a href="#about"><svg class="ic"><use href="#i-user"/></svg>About</a></li>
+        <li><a href="#skills"><svg class="ic"><use href="#i-cpu"/></svg>Skills</a></li>
+        <li><a href="#projects"><svg class="ic"><use href="#i-folder"/></svg>Projects</a></li>
+        <li><a href="#contact"><svg class="ic"><use href="#i-mail"/></svg>Contact</a></li>
+    </ul>
+    <div class="menu-toggle" id="menuToggle"><svg class="ic"><use href="#i-menu"/></svg></div>
+</nav>
 
-    <!-- HERO SECTION -->
-    <section id="home">
-        <div class="hero-container">
-            <div class="hero-text">
-                <div class="greeting">&lt; halo, saya /&gt;</div>
-                <h1>INDRA WIRYAWAN MUAZAM</h1>
-                <h2>Beginner Developer</h2>
-                <p>Seorang pengembang project AI dan Aplikasi untuk membantu pekerjaan manusia.</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> Lihat Projek</a>
-                    <a href="#contact" class="btn btn-outline">Kontak Saya <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="social-links">
-                    <a href="https://instagram.com/Indrawm_28" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://tiktok.com/@draykcc" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
-                    <a href="https://youtube.com/@Drayyyxd" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
-                </div>
+<!-- HERO -->
+<section id="home">
+    <div class="hero-container">
+        <div class="hero-text">
+            <div class="greeting rv">&lt; halo, saya /&gt;</div>
+            <h1 class="rv">INDRA WIRYAWAN MUAZAM</h1>
+            <h2 class="rv">Beginner Developer</h2>
+            <p class="rv">Seorang pengembang project AI dan Aplikasi untuk membantu pekerjaan manusia.</p>
+            <div class="hero-buttons rv">
+                <a href="#projects" class="btn btn-primary"><svg class="ic"><use href="#i-code"/></svg> Lihat Projek <svg class="ic"><use href="#i-arrow"/></svg></a>
+                <a href="#contact" class="btn btn-outline"><svg class="ic"><use href="#i-send"/></svg> Kontak Saya <svg class="ic"><use href="#i-arrow"/></svg></a>
             </div>
-            <div class="hero-visual">
-                <div class="profile-frame">
-                    <img src="https://files.catbox.moe/xqkycx.jpg" alt="Indra Wiryawan Muazam">
-                    <div class="floating-elements">
-                        <div class="float-el">&lt;Hello World/&gt;</div>
-                        <div class="float-el">Python</div>
-                        <div class="float-el">AI Enthusiast</div>
-                    </div>
-                </div>
+            <div class="social-links rv">
+                <a href="https://instagram.com/Indrawm_28" target="_blank" title="Instagram"><svg class="ic"><use href="#i-insta"/></svg></a>
+                <a href="https://tiktok.com/@draykcc" target="_blank" title="TikTok"><svg class="ic"><use href="#i-tiktok"/></svg></a>
+                <a href="https://youtube.com/@Drayyyxd" target="_blank" title="YouTube"><svg class="ic"><use href="#i-yt"/></svg></a>
             </div>
         </div>
-    </section>
+        <div class="hero-visual rv rz" id="heroVis">
+            <div class="profile-frame" id="pf">
+                <div class="pf-fb">IWM</div>
+                <img src="https://files.catbox.moe/xqkycx.jpg" alt="Indra Wiryawan Muazam" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+                <div class="pf-glare"></div>
+                <div class="floating-elements">
+                    <div class="float-el">&lt;Hello World/&gt;</div>
+                    <div class="float-el">Python</div>
+                    <div class="float-el">AI Enthusiast</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <!-- ABOUT SECTION -->
-    <section id="about">
-        <h2 class="section-title">About <span>Me</span></h2>
-        
-        <div class="about-grid">
-            <div class="about-card">
-                <h3><i class="fas fa-user-astronaut"></i> Profil</h3>
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="section-title rv"><svg class="ic"><use href="#i-user"/></svg>About <span>Me</span></h2>
+
+    <div class="bento">
+        <article class="about-card prof tl rv rl">
+            <div class="media"><svg class="ic"><use href="#i-yt"/></svg><img src="https://files.catbox.moe/nua1on.jpg" alt="YouTube Channel" referrerpolicy="no-referrer" loading="eager" onerror="this.style.display='none'"><span class="chip"><svg class="ic"><use href="#i-yt"/></svg>Konten YouTube</span></div>
+            <div class="body">
+                <h3><svg class="ic"><use href="#i-user"/></svg> Profil</h3>
                 <p>Nama panggung saya Dray, Seorang Beginner Developer yang berfokus pada pembuatan project AI dan pengembangan Aplikasi modern. Saya membuat konten YouTube untuk membagikan project buatan saya.</p>
-                <div class="placeholder-img">
-                    <img src="https://files.catbox.moe/nua1on.jpg" alt="YouTube Channel">
-                </div>
             </div>
-            <div class="about-card">
-                <h3><i class="fas fa-graduation-cap"></i> Studi</h3>
+        </article>
+        <article class="about-card stud tl rv rr">
+            <div class="media"><svg class="ic"><use href="#i-cap"/></svg><img src="https://files.catbox.moe/dxb94i.jpg" alt="Kampus UMSIDA" referrerpolicy="no-referrer" loading="eager" onerror="this.style.display='none'"><span class="chip"><svg class="ic"><use href="#i-cap"/></svg>UMSIDA</span></div>
+            <div class="body">
+                <h3><svg class="ic"><use href="#i-cap"/></svg> Studi</h3>
                 <p>Mahasiswa Fakultas Sains & Teknologi, Program Studi S1 Informatika Di Universitas Muhammadiyah Sidoarjo (UMSIDA).</p>
-                <div class="placeholder-img">
-                    <img src="https://files.catbox.moe/dxb94i.jpg" alt="Kampus UMSIDA">
-                </div>
             </div>
-        </div>
-
-        <h3 style="text-align: center; margin-bottom: 20px; font-family: var(--font-mono); color: var(--primary);">Organisasi Mahasiswa</h3>
-        <div class="org-grid">
-            <div class="org-card">
-                <i class="fas fa-users"></i>
-                <h4>HimaTika</h4>
-                <p>Himpunan Mahasiswa Informatika</p>
-                <p style="color: var(--primary); font-weight: 600;">Divisi KOMINFO</p>
-            </div>
-            <div class="org-card">
-                <i class="fas fa-landmark"></i>
-                <h4>BEM</h4>
-                <p>Badan Eksekutif Mahasiswa</p>
-            </div>
-            <div class="org-card">
-                <i class="fas fa-briefcase"></i>
-                <h4>UKM</h4>
-                <p>Unit Kegiatan Mahasiswa</p>
-                <p style="color: var(--primary); font-weight: 600;">Bidang Kewirausahaan</p>
-            </div>
-        </div>
-
-        <h3 style="text-align: center; margin-top: 60px; margin-bottom: 20px; font-family: var(--font-mono); color: var(--primary);">Perjalanan Pendidikan</h3>
-        <div class="mindmap-container">
-            <div class="mindmap-item">
-                <div class="mindmap-box">
-                    <h4>SDN MEDAENG 2</h4>
-                    <p>Sekolah Dasar</p>
-                </div>
-                <div class="mindmap-arrow"></div>
-            </div>
-            <div class="mindmap-item">
-                <div class="mindmap-box">
-                    <h4>SMP KEMALA BHAYANGKARI 9 WARU</h4>
-                    <p class="highlight">(SKEBHISWA)</p>
-                </div>
-                <div class="mindmap-arrow"></div>
-            </div>
-            <div class="mindmap-item">
-                <div class="mindmap-box">
-                    <h4>SMK KEMALA BHAYANGKARI 1 WARU</h4>
-                    <p>(SKABISA)</p>
-                    <p style="color: var(--primary); font-weight: 600; margin-top: 5px;">Jurusan Desain Komunikasi Visual</p>
-                </div>
-                <div class="mindmap-arrow"></div>
-            </div>
-            <div class="mindmap-item">
-                <div class="mindmap-box" style="border-color: var(--primary); box-shadow: 0 0 20px var(--primary-glow);">
-                    <h4>UNIVERSITAS MUHAMMADIYAH SIDOARJO (UMSIDA)</h4>
-                    <p>Fakultas Sains & Teknologi</p>
-                    <p style="color: var(--primary); font-weight: 600;">Program Studi S1 Informatika</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SKILLS SECTION -->
-    <section id="skills">
-        <h2 class="section-title">My <span>Skills</span></h2>
-        <div class="skills-container">
-            <div class="skills-center">
-                <i class="fas fa-brain"></i>
-            </div>
-            <div class="skills-orbit">
-                <div class="skill-item"><i class="fab fa-html5"></i>HTML</div>
-                <div class="skill-item"><i class="fab fa-css3-alt"></i>CSS</div>
-                <div class="skill-item"><i class="fab fa-js"></i>JS</div>
-                <div class="skill-item"><i class="fab fa-python"></i>Python</div>
-                <div class="skill-item"><i class="fas fa-code"></i>C++</div>
-                <div class="skill-item"><i class="fab fa-java"></i>Java</div>
-                <div class="skill-item"><i class="fas fa-database"></i>SQL</div>
-                <div class="skill-item"><i class="fab fa-php"></i>PHP</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects">
-        <h2 class="section-title">My <span>Projects</span></h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <h4>Zeno</h4>
-                <p>AI Bot cerdas dengan kemampuan pemrosesan bahasa alami tingkat lanjut.</p>
-                <span class="project-tag">Versi Terbaru 18</span>
-            </div>
-            <div class="project-card">
-                <h4>Zeno-Alpha</h4>
-                <p>Pengembangan dari Zeno dengan arsitektur yang lebih ringan dan cepat.</p>
-                <span class="project-tag">Versi Terbaru S4</span>
-            </div>
-            <div class="project-card">
-                <h4>Another</h4>
-                <p>AI Bot multifungsi untuk berbagai kebutuhan automasi.</p>
-                <span class="project-tag">Versi Terbaru Gen 4</span>
-            </div>
-            <div class="project-card">
-                <h4>Aishiteru</h4>
-                <p>AI Bot dengan sentuhan personal dan interaksi yang lebih emosional.</p>
-                <span class="project-tag">Versi Terbaru Gen 2</span>
-            </div>
-            <div class="project-card">
-                <h4>Ganesha</h4>
-                <p>Project AI eksperimental dengan fokus pada pembelajaran mesin.</p>
-                <span class="project-tag">V1</span>
-            </div>
-            <div class="project-card">
-                <h4>Zeno Exploit</h4>
-                <p>Aplikasi utilitas untuk pengujian keamanan sistem.</p>
-                <span class="project-tag">Aplikasi</span>
-            </div>
-            <div class="project-card">
-                <h4>Another Crasher</h4>
-                <p>Tools untuk analisis kerentanan aplikasi.</p>
-                <span class="project-tag">Aplikasi</span>
-            </div>
-            <div class="project-card">
-                <h4>Cek Ban WhatsApp</h4>
-                <p>Aplikasi pengecekan status nomor WhatsApp.</p>
-                <span class="project-tag">Aplikasi</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact">
-        <h2 class="section-title">Hubungi <span>Saya</span></h2>
-        <div class="contact-grid">
-            <a href="https://wa.me/6285129621563" target="_blank" class="contact-card wa">
-                <div class="contact-icon wa-icon"><i class="fab fa-whatsapp"></i></div>
-                <div class="info">
-                    <h4>WhatsApp</h4>
-                    <p>Slow Response</p>
-                </div>
-            </a>
-            <a href="https://t.me/Dray1922" target="_blank" class="contact-card tg">
-                <div class="contact-icon tg-icon"><i class="fab fa-telegram-plane"></i></div>
-                <div class="info">
-                    <h4>Telegram</h4>
-                    <p>Slow Response</p>
-                </div>
-            </a>
-            <a href="https://www.noupe.com/agent/01a0dd9683c07000847a823f4ac7a930e20f" 
-   target="_blank" 
-   rel="noopener noreferrer" 
-   class="contact-card bot">
-    <div class="contact-icon bot-icon">
-        <i class="fas fa-robot"></i>
+        </article>
     </div>
-    <div class="info">
-        <h4>ChatBot</h4>
-        <p>Fast Response</p>
-    </div>
-</a>
-        </div>
-    </section>
 
-<!-- ========== MUSIC PLAYER FLOATING BUTTON ========== -->
+    <h3 class="sub rv"><svg class="ic"><use href="#i-users"/></svg>Organisasi Mahasiswa</h3>
+    <div class="orgs">
+        <div class="org-card rv rl">
+            <div class="org-ic"><svg class="ic"><use href="#i-users"/></svg></div>
+            <h4>HimaTika</h4><p>Himpunan Mahasiswa Informatika</p>
+            <span class="org-tag"><svg class="ic"><use href="#i-tag"/></svg>Divisi KOMINFO</span>
+        </div>
+        <div class="org-card rv rz">
+            <div class="org-ic"><svg class="ic"><use href="#i-landmark"/></svg></div>
+            <h4>BEM</h4><p>Badan Eksekutif Mahasiswa</p>
+        </div>
+        <div class="org-card rv rr">
+            <div class="org-ic"><svg class="ic"><use href="#i-brief"/></svg></div>
+            <h4>UKM</h4><p>Unit Kegiatan Mahasiswa</p>
+            <span class="org-tag"><svg class="ic"><use href="#i-tag"/></svg>Bidang Kewirausahaan</span>
+        </div>
+    </div>
+
+    <h3 class="sub rv"><svg class="ic"><use href="#i-cap"/></svg>Perjalanan Pendidikan</h3>
+    <div class="tmln">
+        <div class="ti"><div class="nd rv rz"><svg class="ic"><use href="#i-book"/></svg></div><div class="bx rv rl"><h4>SDN MEDAENG 2</h4><p>Sekolah Dasar</p></div></div>
+        <div class="ti"><div class="nd rv rz"><svg class="ic"><use href="#i-pen"/></svg></div><div class="bx rv rr"><h4>SMP KEMALA BHAYANGKARI 9 WARU</h4><p class="highlight">(SKEBHISWA)</p></div></div>
+        <div class="ti"><div class="nd rv rz"><svg class="ic"><use href="#i-pal"/></svg></div><div class="bx rv rl"><h4>SMK KEMALA BHAYANGKARI 1 WARU</h4><p>(SKABISA)</p><p class="pr" style="margin-top:5px">Jurusan Desain Komunikasi Visual</p></div></div>
+        <div class="ti last"><div class="nd rv rz"><svg class="ic"><use href="#i-cap"/></svg></div><div class="bx rv rr"><h4>UNIVERSITAS MUHAMMADIYAH SIDOARJO (UMSIDA)</h4><p>Fakultas Sains & Teknologi</p><p class="pr">Program Studi S1 Informatika</p></div></div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="section-title rv"><svg class="ic"><use href="#i-cpu"/></svg>My <span>Skills</span></h2>
+    <div class="skills-container">
+        <div class="skills-center"><svg class="ic"><use href="#i-cpu"/></svg></div>
+        <div class="skills-orbit">
+            <div class="skill-item" style="--i:0"><svg class="ic"><use href="#i-html"/></svg>HTML</div>
+            <div class="skill-item" style="--i:1"><svg class="ic"><use href="#i-pal"/></svg>CSS</div>
+            <div class="skill-item" style="--i:2"><svg class="ic"><use href="#i-brace"/></svg>JS</div>
+            <div class="skill-item" style="--i:3"><svg class="ic"><use href="#i-term"/></svg>Python</div>
+            <div class="skill-item" style="--i:4"><svg class="ic"><use href="#i-code"/></svg>C++</div>
+            <div class="skill-item" style="--i:5"><svg class="ic"><use href="#i-coffee"/></svg>Java</div>
+            <div class="skill-item" style="--i:6"><svg class="ic"><use href="#i-db"/></svg>SQL</div>
+            <div class="skill-item" style="--i:7"><svg class="ic"><use href="#i-server"/></svg>PHP</div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="section-title rv"><svg class="ic"><use href="#i-folder"/></svg>My <span>Projects</span></h2>
+    <div class="projects-grid">
+        <div class="project-card tl rv"><div class="pi"><svg class="ic"><use href="#i-bot"/></svg></div><h4>Zeno</h4><p>AI Bot cerdas dengan kemampuan pemrosesan bahasa alami tingkat lanjut.</p><span class="project-tag"><svg class="ic"><use href="#i-tag"/></svg>Versi Terbaru 18</span></div>
+        <div class="project-card tl rv"><div class="pi"><svg class="ic"><use href="#i-bot"/></svg></div><h4>Zeno-Alpha</h4><p>Pengembangan dari Zeno dengan arsitektur yang lebih ringan dan cepat.</p><span class="project-tag"><svg class="ic"><use href="#i-tag"/></svg>Versi Terbaru S4</span></div>
+        <div class="project-card tl rv"><div class="pi"><svg class="ic"><use href="#i-bot"/></svg></div><h4>Another</h4><p>AI Bot multifungsi untuk berbagai kebutuhan automasi.</p><span class="project-tag"><svg class="ic"><use href="#i-tag"/></svg>Versi Terbaru Gen 4</span></div>
+        <div class="project-card tl rv"><div class="pi"><svg class="ic"><use href="#i-heart"/></svg></div><h4>Aishiteru</h4><p>AI Bot dengan sentuhan personal dan interaksi yang lebih emosional.</p><span class="project-tag"><svg class="ic"><use href="#i-tag"/></svg>Versi Terbaru Gen 2</span></div>
+        <div class="project-card tl rv"><div class="pi"><svg class="ic"><use href="#i-cpu"/></svg></div><h4>Ganesha</h4><p>Project AI eksperimental dengan fokus pada pembelajaran mesin.</p><span class="project-tag"><svg class="ic"><use href="#i-tag"/></svg>V1</span></div>
+        <div class="project-card tl rv"><div class="pi"><svg class="ic"><use href="#i-shield"/></svg></div><h4>Zeno Exploit</h4><p>Aplikasi utilitas untuk pengujian keamanan sistem.</p><span class="project-tag"><svg class="ic"><use href="#i-tag"/></svg>Aplikasi</span></div>
+        <div class="project-card tl rv"><div class="pi"><svg class="ic"><use href="#i-skull"/></svg></div><h4>Another Crasher</h4><p>Tools untuk analisis kerentanan aplikasi.</p><span class="project-tag"><svg class="ic"><use href="#i-tag"/></svg>Aplikasi</span></div>
+        <div class="project-card tl rv"><div class="pi"><svg class="ic"><use href="#i-wa"/></svg></div><h4>Cek Ban WhatsApp</h4><p>Aplikasi pengecekan status nomor WhatsApp.</p><span class="project-tag"><svg class="ic"><use href="#i-tag"/></svg>Aplikasi</span></div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2 class="section-title rv"><svg class="ic"><use href="#i-mail"/></svg>Hubungi <span>Saya</span></h2>
+    <div class="contact-grid">
+        <a href="https://wa.me/6285129621563" target="_blank" class="contact-card tl wa rv rl">
+            <div class="contact-icon wa-icon"><svg class="ic"><use href="#i-wa"/></svg></div>
+            <div class="info"><h4>WhatsApp</h4><p>Slow Response</p></div><svg class="ic"><use href="#i-ext"/></svg>
+        </a>
+        <a href="https://t.me/Dray1922" target="_blank" class="contact-card tl tg rv">
+            <div class="contact-icon tg-icon"><svg class="ic"><use href="#i-send"/></svg></div>
+            <div class="info"><h4>Telegram</h4><p>Slow Response</p></div><svg class="ic"><use href="#i-ext"/></svg>
+        </a>
+        <a href="https://www.noupe.com/agent/01a0dd9683c07000847a823f4ac7a930e20f" target="_blank" rel="noopener noreferrer" class="contact-card tl bot rv rr">
+            <div class="contact-icon bot-icon"><svg class="ic"><use href="#i-bot"/></svg></div>
+            <div class="info"><h4>ChatBot</h4><p>Fast Response</p></div><svg class="ic"><use href="#i-ext"/></svg>
+        </a>
+    </div>
+</section>
+
+<!-- PEMUTAR MUSIK MELAYANG (gaya Spotify) -->
 <div class="music-widget" id="musicWidget">
-    <!-- Efek nada berterbangan (di sekeliling tombol) -->
-    <div class="music-notes" id="musicNotes">
-        <span class="note">♪</span>
-        <span class="note">♫</span>
-        <span class="note">♪</span>
-        <span class="note">♬</span>
-        <span class="note">♩</span>
-        <span class="note">♫</span>
-        <span class="note">♪</span>
-        <span class="note">♬</span>
+    <div class="music-notes"><span class="note" style="--tx:-50px;--ty:-80px;animation-delay:0s">♪</span><span class="note" style="--tx:45px;--ty:-70px;animation-delay:0.5s">♫</span><span class="note" style="--tx:-70px;--ty:-40px;animation-delay:1s">♪</span><span class="note" style="--tx:65px;--ty:-50px;animation-delay:1.5s">♬</span><span class="note" style="--tx:-40px;--ty:-90px;animation-delay:2s">♩</span><span class="note" style="--tx:55px;--ty:-85px;animation-delay:2.5s">♫</span><span class="note" style="--tx:-60px;--ty:-60px;animation-delay:3s">♪</span><span class="note" style="--tx:75px;--ty:-35px;animation-delay:3.5s">♬</span></div>
+    <div class="mp" id="musicPanel">
+        <div class="mp-top"><svg class="ic"><use href="#i-music"/></svg>Playlist Saya<button class="ib" id="musicClose" aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button></div>
+        <div class="mp-cover" id="musicCover"></div>
+        <div class="mp-meta"><h5 id="musicTitle">Belum ada lagu</h5><p id="musicArtist">Pilih dari playlist</p></div>
+        <div class="mp-bar"><div class="bar"><span id="musicCurrent">0:00</span><div class="trk" id="musicProgressBar"><i id="musicProgressFill"></i></div><span id="musicDuration">0:00</span></div></div>
+        <div class="mp-ctl">
+            <button class="ib" id="musicShuf" aria-label="Acak"><svg class="ic"><use href="#i-shuf"/></svg></button>
+            <button class="ib" id="musicPrev" aria-label="Sebelumnya"><svg class="ic f"><use href="#i-prev"/></svg></button>
+            <button class="pp" id="musicPlay" aria-label="Putar"></button>
+            <button class="ib" id="musicNext" aria-label="Berikutnya"><svg class="ic f"><use href="#i-next"/></svg></button>
+            <button class="ib" id="musicRep" aria-label="Ulangi"><svg class="ic"><use href="#i-rep"/></svg></button>
+        </div>
+        <div class="mp-vol"><svg class="ic"><use href="#i-vol"/></svg><div class="trk" id="musicVol"><i id="musicVolF" style="width:100%"></i></div></div>
+        <ul class="mp-list" id="musicPlaylist"><h6>Playlist</h6></ul>
     </div>
-
-    <!-- Panel Playlist (muncul saat tombol diklik) -->
-    <div class="music-panel" id="musicPanel">
-        <div class="music-panel-header">
-            <div class="music-header-icon"><i class="fas fa-music"></i></div>
-            <div class="music-header-info">
-                <h4 id="musicHeaderTitle">Playlist Saya</h4>
-                <p id="musicHeaderSub">Pilih lagu favoritmu</p>
-            </div>
-            <button class="music-close" id="musicClose"><i class="fas fa-times"></i></button>
-        </div>
-
-        <div class="music-now-playing">
-            <div class="music-cover" id="musicCover">
-                <i class="fas fa-music"></i>
-            </div>
-            <div class="music-info">
-                <h5 id="musicTitle">Belum ada lagu</h5>
-                <p id="musicArtist">Pilih dari playlist</p>
-            </div>
-        </div>
-
-        <div class="music-controls">
-            <button id="musicPrev"><i class="fas fa-step-backward"></i></button>
-            <button id="musicPlay" class="music-play-btn"><i class="fas fa-play"></i></button>
-            <button id="musicNext"><i class="fas fa-step-forward"></i></button>
-        </div>
-
-        <div class="music-progress">
-            <span id="musicCurrent">0:00</span>
-            <div class="music-progress-bar" id="musicProgressBar">
-                <div class="music-progress-fill" id="musicProgressFill"></div>
-            </div>
-            <span id="musicDuration">0:00</span>
-        </div>
-
-        <div class="music-playlist">
-            <h6>Playlist</h6>
-            <ul id="musicPlaylist">
-                <!-- Lagu diisi via JavaScript -->
-            </ul>
-        </div>
-    </div>
-
-    <!-- Tombol Bulat yang bisa digeser -->
-    <button class="music-toggle" id="musicToggle">
-        <i class="fas fa-music" id="musicIcon"></i>
-    </button>
-
-    <!-- Audio element -->
+    <button class="music-toggle" id="musicToggle" aria-label="Buka pemutar musik"><svg class="ic"><use href="#i-music"/></svg></button>
     <audio id="musicAudio" preload="metadata"></audio>
 </div>
-    
-    <!-- FOOTER -->
-    <footer>
-        <p>&copy; 2026 Dray Project <i class="fas fa-heart" style="color: var(--primary);"></i></p>
-    </footer>
 
-
-    
-    <script>
-        // ========== LOADING SCREEN ==========
-        document.addEventListener('DOMContentLoaded', () => {
-            const loadingScreen = document.getElementById('loading-screen');
-            const loaderBar = document.getElementById('loader-bar');
-            const loaderPercent = document.getElementById('loader-percent');
-            const loaderWelcome = document.getElementById('loader-welcome');
-            
-            let progress = 0;
-            const interval = setInterval(() => {
-                progress += Math.random() * 10;
-                if (progress >= 100) {
-                    progress = 100;
-                    clearInterval(interval);
-                    setTimeout(() => {
-                        loadingScreen.classList.add('hidden');
-                        // Trigger typewriter effect after loading
-                        startTypewriter();
-                    }, 500);
-                }
-                loaderBar.style.width = progress + '%';
-                loaderPercent.textContent = Math.floor(progress) + '%';
-                
-                // Ganti kata-kata welcome
-                if (progress > 30 && progress < 40) loaderWelcome.textContent = 'Loading...';
-                if (progress > 70 && progress < 80) loaderWelcome.textContent = 'Almost Ready';
-                if (progress >= 90) loaderWelcome.textContent = 'Welcome To  My Portofolio';
-            }, 150);
-        });
-
-        // ========== MOBILE MENU ==========
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
-
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            const icon = menuToggle.querySelector('i');
-            if (navLinks.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            } else {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
-        });
-
-        // Close menu when link clicked
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                menuToggle.querySelector('i').classList.remove('fa-times');
-                menuToggle.querySelector('i').classList.add('fa-bars');
-            });
-        });
-
-        // ========== ACTIVE NAV LINK ON SCROLL ==========
-        const sections = document.querySelectorAll('section');
-        const navItems = document.querySelectorAll('.nav-links a');
-
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (scrollY >= (sectionTop - 200)) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navItems.forEach(item => {
-                item.classList.remove('active');
-                if (item.getAttribute('href').substring(1) === current) {
-                    item.classList.add('active');
-                }
-            });
-        });
-
-        // ========== TYPEWRITER EFFECT ==========
-        function startTypewriter() {
-            const greeting = document.querySelector('.greeting');
-            const text = greeting.textContent;
-            greeting.textContent = '';
-            let i = 0;
-            const speed = 50;
-            
-            function type() {
-                if (i < text.length) {
-                    greeting.textContent += text.charAt(i);
-                    i++;
-                    setTimeout(type, speed);
-                }
-            }
-            type();
-        }
-
-        // ========== SCROLL REVEAL ANIMATION ==========
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.about-card, .org-card, .mindmap-box, .project-card, .contact-card').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(el);
-        });
-
-        // ========== PARALLAX EFFECT FOR FLOATING ELEMENTS ==========
-        document.addEventListener('mousemove', (e) => {
-            const floats = document.querySelectorAll('.float-el');
-            const x = (window.innerWidth - e.pageX * 2) / 100;
-            const y = (window.innerHeight - e.pageY * 2) / 100;
-            
-            floats.forEach((el, index) => {
-                const speed = (index + 1) * 0.5;
-                el.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
-            });
-        });
-    </script>
+<footer><p>&copy; 2026 Dray Project <svg class="ic f" style="color:var(--primary)"><use href="#i-heart"/></svg></p></footer>
 
 <script>
-// ========== MUSIC PLAYER WIDGET (FIXED) ==========
-(function() {
-    'use strict';
-    
-    // 🎵 === DAFTAR LAGU ===
-    const playlist = [
-        { url: 'https://files.catbox.moe/mop5fb.mp3', title: 'Astaga Bercanda', artist: 'Akbar Chalay, Mingse', cover: 'https://files.catbox.moe/zs5i8p.jpeg' },
-        { url: 'https://files.catbox.moe/vt9fpk.mp3', title: 'MMG (My Mine Gueh)', artist: 'Naykilla', cover: 'https://files.catbox.moe/yk4h41.jpg' },
-        { url: 'https://files.catbox.moe/dhqzba.mp3', title: 'Emang Boleh?', artist: 'Akbar Chalay, Remora Xian', cover: 'https://files.catbox.moe/j172dh.jpeg' },
-        { url: 'https://files.catbox.moe/drvget.mp3', title: 'Teh Hijau', artist: 'Tulus', cover: 'https://files.catbox.moe/b9tr74.png' },
-        { url: 'https://files.catbox.moe/q9e5zn.mp3', title: 'everything u are', artist: 'Hindia', cover: 'https://files.catbox.moe/1f13wv.png' }
-    ];
-    
-    const widget       = document.getElementById('musicWidget');
-    const toggleBtn    = document.getElementById('musicToggle');
-    const panel        = document.getElementById('musicPanel');
-    const closeBtn     = document.getElementById('musicClose');
-    const audio        = document.getElementById('musicAudio');
-    const playBtn      = document.getElementById('musicPlay');
-    const prevBtn      = document.getElementById('musicPrev');
-    const nextBtn      = document.getElementById('musicNext');
-    const titleEl      = document.getElementById('musicTitle');
-    const artistEl     = document.getElementById('musicArtist');
-    const coverEl      = document.getElementById('musicCover');
-    const currentEl    = document.getElementById('musicCurrent');
-    const durationEl   = document.getElementById('musicDuration');
-    const progressBar  = document.getElementById('musicProgressBar');
-    const progressFill = document.getElementById('musicProgressFill');
-    const playlistEl   = document.getElementById('musicPlaylist');
-    
-    let currentIndex = 0;
-    let isPlaying = false;
-    
-    // ==== FORMAT WAKTU ====
-    function formatTime(sec) {
-        if (isNaN(sec)) return '0:00';
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60).toString().padStart(2, '0');
-        return `${m}:${s}`;
-    }
-    
-    // ==== RENDER PLAYLIST ====
-    function renderPlaylist() {
-        playlistEl.innerHTML = '';
-        playlist.forEach((song, i) => {
-            const li = document.createElement('li');
-            li.dataset.index = i;
-            li.innerHTML = `<i class="fas fa-music"></i><span class="pl-title">${song.title}</span>`;
-            if (i === currentIndex) li.classList.add('active');
-            li.addEventListener('click', (e) => {
-                e.stopPropagation();
-                loadSong(i);
-                playAudio();
-            });
-            playlistEl.appendChild(li);
-        });
-    }
-    
-    // ==== LOAD LAGU ====
-    function loadSong(index) {
-        const song = playlist[index];
-        if (!song) return;
-        currentIndex = index;
-        audio.src = song.url;
-        titleEl.textContent = song.title;
-        artistEl.textContent = song.artist || 'Unknown Artist';
-        
-        if (song.cover) {
-            coverEl.innerHTML = `<img src="${song.cover}" alt="${song.title}">`;
-        } else {
-            coverEl.innerHTML = `<i class="fas fa-music"></i>`;
-        }
-        
-        document.querySelectorAll('#musicPlaylist li').forEach((li, i) => {
-            li.classList.toggle('active', i === index);
-        });
-        
-        document.getElementById('musicHeaderSub').textContent = song.title;
-    }
-    
-    // ==== PLAY / PAUSE ====
-    function playAudio() {
-        audio.play().then(() => {
-            isPlaying = true;
-            playBtn.innerHTML = '<i class="fas fa-pause"></i>';
-            widget.classList.add('playing');
-            toggleBtn.classList.add('playing');
-        }).catch(err => console.warn('Play error:', err));
-    }
-    
-    function pauseAudio() {
-        audio.pause();
-        isPlaying = false;
-        playBtn.innerHTML = '<i class="fas fa-play"></i>';
-        widget.classList.remove('playing');
-        toggleBtn.classList.remove('playing');
-    }
-    
-    function togglePlay() {
-        if (isPlaying) pauseAudio();
-        else playAudio();
-    }
-    
-    function nextSong() {
-        currentIndex = (currentIndex + 1) % playlist.length;
-        loadSong(currentIndex);
-        playAudio();
-    }
-    
-    function prevSong() {
-        currentIndex = (currentIndex - 1 + playlist.length) % playlist.length;
-        loadSong(currentIndex);
-        playAudio();
-    }
-    
-    // ==== EVENT KONTROL MUSIK ====
-    playBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
-    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); nextSong(); });
-    prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prevSong(); });
-    closeBtn.addEventListener('click', (e) => { e.stopPropagation(); panel.classList.remove('open'); });
-    
-    audio.addEventListener('timeupdate', () => {
-        if (audio.duration) {
-            const pct = (audio.currentTime / audio.duration) * 100;
-            progressFill.style.width = pct + '%';
-            currentEl.textContent = formatTime(audio.currentTime);
-            durationEl.textContent = formatTime(audio.duration);
-        }
-    });
-    audio.addEventListener('ended', nextSong);
-    audio.addEventListener('loadedmetadata', () => {
-        durationEl.textContent = formatTime(audio.duration);
-    });
-    
-    progressBar.addEventListener('click', (e) => {
-        const rect = progressBar.getBoundingClientRect();
-        const pct = (e.clientX - rect.left) / rect.width;
-        if (audio.duration) audio.currentTime = pct * audio.duration;
-    });
-    
-    // ============================================
-    // ==== DRAG + CLICK (SIMPEL & PASTI JALAN) ====
-    // ============================================
-    let startX = 0, startY = 0;
-    let widgetStartX = 0, widgetStartY = 0;
-    let isDown = false;
-    let isDrag = false;
-    const THRESHOLD = 8;
-    
-    toggleBtn.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        
-        isDown = true;
-        isDrag = false;
-        startX = e.clientX;
-        startY = e.clientY;
-        
-        const rect = widget.getBoundingClientRect();
-        widgetStartX = rect.left;
-        widgetStartY = rect.top;
-        
-        widget.style.transition = 'none';
-        widget.style.bottom = 'auto';
-        widget.style.right = 'auto';
-        widget.style.left = widgetStartX + 'px';
-        widget.style.top = widgetStartY + 'px';
-        
-        toggleBtn.setPointerCapture(e.pointerId);
-    });
-    
-    toggleBtn.addEventListener('pointermove', (e) => {
-        if (!isDown) return;
-        
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        
-        if (!isDrag && Math.hypot(dx, dy) > THRESHOLD) {
-            isDrag = true;
-        }
-        
-        if (!isDrag) return;
-        
-        let newX = widgetStartX + dx;
-        let newY = widgetStartY + dy;
-        
-        const maxX = window.innerWidth - widget.offsetWidth;
-        const maxY = window.innerHeight - widget.offsetHeight;
-        newX = Math.max(0, Math.min(newX, maxX));
-        newY = Math.max(0, Math.min(newY, maxY));
-        
-        widget.style.left = newX + 'px';
-        widget.style.top = newY + 'px';
-    });
-    
-    toggleBtn.addEventListener('pointerup', (e) => {
-        if (!isDown) return;
-        isDown = false;
-        widget.style.transition = 'transform 0.3s ease';
-        
-        // JIKA KLIK (bukan drag) → LANGSUNG BUKA PANEL
-        if (!isDrag) {
-            panel.classList.add('open');
-        }
-        
-        isDrag = false;
-    });
-    
-    toggleBtn.addEventListener('pointercancel', () => {
-        isDown = false;
-        isDrag = false;
-    });
-    
-    // Klik di luar widget → tutup panel
-    document.addEventListener('click', (e) => {
-        if (widget.contains(e.target)) return;
-        panel.classList.remove('open');
-    });
-    
-    // ==== INIT ====
-    renderPlaylist();
-    loadSong(0);
-    
+const $=id=>document.getElementById(id);
+const I=(n,c)=>`<svg class="ic ${c||''}"><use href="#i-${n}"/></svg>`;
+
+/* ===== LOADING: HACKER ===== */
+const ld=$('ld'),rain=$('rain'),rc=rain.getContext('2d');
+let rainOn=true,cols=[];
+function rsz(){rain.width=innerWidth;rain.height=innerHeight;cols=Array.from({length:Math.ceil(innerWidth/16)},()=>Math.random()*-50)}
+rsz();addEventListener('resize',rsz);
+const CH='01{}<>/$#ABCDEF=+*;:';
+(function rainLoop(){
+  if(!rainOn)return;
+  rc.fillStyle='rgba(3,6,10,.16)';rc.fillRect(0,0,rain.width,rain.height);
+  rc.font='15px JetBrains Mono, monospace';
+  cols.forEach((y,i)=>{
+    rc.fillStyle=Math.random()<.04?'#ffffff':'#00d4ff';
+    rc.fillText(CH[Math.random()*CH.length|0],i*16,y*16);
+    cols[i]=y*16>rain.height&&Math.random()>.975?0:y+1;
+  });
+  setTimeout(()=>requestAnimationFrame(rainLoop),40);
 })();
+
+const LOGS=[['[*] scanning ports 22, 80, 443 ...',''],['[+] port 443 open','ok'],['[*] bypassing firewall ...',''],['[+] firewall bypassed','ok'],['[*] injecting payload 0x7F3A ...','wn'],['[+] root access obtained','ok'],['[*] decrypting portfolio.db ...',''],['[+] decrypt complete','ok']];
+const CMD='sudo ./hack --target portfolio';
+let ci=0;(function t(){if(ci<=CMD.length){$('hkCmd').textContent=CMD.slice(0,ci++);setTimeout(t,45)}})();
+let li=0;
+function addLog(){
+  if(li>=LOGS.length)return;const d=document.createElement('div');d.className=LOGS[li][1];d.textContent=LOGS[li][0];$('hkLog').appendChild(d);li++;
+}
+const PWT='WELCOME!';
+function scramble(p){
+  const n=Math.floor(PWT.length*p/100);let s='';
+  for(let i=0;i<PWT.length;i++)s+=i<n?PWT[i]:CH[Math.random()*CH.length|0];
+  $('pw').textContent=s;
+}
+
+function jumpscare(){
+  ld.classList.add('gr');
+  setTimeout(()=>{rainOn=false;ld.classList.remove('gr');ld.classList.add('sc');
+    setTimeout(()=>{ld.classList.add('hidden');startTypewriter();setTimeout(startReveal,300)},1250)},850);
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const bar=$('loader-bar'),pc=$('loader-percent'),wt=$('loader-welcome');let pr=0;
+  const setW=s=>{wt.textContent=s;wt.dataset.text=s};
+  const iv=setInterval(()=>{
+    pr+=Math.random()*7;
+    if(pr>=100){pr=100;clearInterval(iv);setTimeout(jumpscare,400)}
+    bar.style.width=pr+'%';pc.textContent=Math.floor(pr)+'%';
+    while(li<LOGS.length&&pr>=(li+1)*11)addLog();
+    scramble(pr);
+    if(pr>30&&pr<40)setW('Loading...');
+    if(pr>70&&pr<80)setW('Almost Ready');
+    if(pr>=90)setW('Welcome To  My Portofolio');
+  },150);
+});
+
+/* ===== MENU & NAV ===== */
+const menuToggle=$('menuToggle'),navLinks=$('navLinks');
+const setIcon=o=>menuToggle.querySelector('use').setAttribute('href',o?'#i-x':'#i-menu');
+menuToggle.addEventListener('click',()=>setIcon(navLinks.classList.toggle('active')));
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('active');setIcon(false)}));
+const sections=document.querySelectorAll('section'),navItems=document.querySelectorAll('.nav-links a');
+addEventListener('scroll',()=>{
+  let cur='';sections.forEach(s=>{if(scrollY>=s.offsetTop-200)cur=s.id});
+  navItems.forEach(a=>a.classList.toggle('active',a.getAttribute('href').slice(1)===cur));
+  $('nav').classList.toggle('sc',scrollY>40);
+});
+
+/* ===== TYPEWRITER ===== */
+function startTypewriter(){
+  const g=document.querySelector('.greeting'),t=g.textContent;g.textContent='';let i=0;
+  (function type(){if(i<t.length){g.textContent+=t[i++];setTimeout(type,50)}})();
+}
+
+/* ===== REVEAL: berurutan, dari kiri/kanan/zoom ===== */
+document.querySelectorAll('.rv').forEach(el=>{
+  const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));
+  el.style.setProperty('--d',Math.min(sib.indexOf(el)*.12,.6)+'s');
+});
+let revStarted=false;
+function startReveal(){
+  if(revStarted)return;revStarted=true;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+setTimeout(()=>{startReveal();document.querySelectorAll('#home .rv').forEach(e=>e.classList.add('in'))},12000);
+
+/* ===== TILT 3D ===== */
+function tilt(el,host,max){
+  host=host||el;
+  host.addEventListener('pointermove',e=>{
+    const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    el.style.setProperty('--ry',(x-.5)*max*2+'deg');el.style.setProperty('--rx',(.5-y)*max*2+'deg');
+    el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%');
+  });
+  host.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')});
+}
+tilt($('pf'),$('heroVis'),20);
+document.querySelectorAll('.tl').forEach(c=>tilt(c,null,7));
+
+/* ===== EFEK KLIK: SERPIHAN DIGITAL ===== */
+const cv=$('fx'),cx=cv.getContext('2d');let P=[],R=[],raf=0;
+const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();addEventListener('resize',fit);
+const COL=['#00d4ff','#0077ff','#ffffff','#00ffff'];
+addEventListener('pointerdown',e=>{
+  const n=matchMedia('(prefers-reduced-motion:reduce)').matches?8:30;
+  for(let i=0;i<n;i++){const a=Math.random()*6.283,s=1.5+Math.random()*5;
+    P.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1.2,l:1,r:1.5+Math.random()*3.2,q:Math.random()<.5,c:COL[i%4],a:Math.random()*6})}
+  R.push({x:e.clientX,y:e.clientY,r:4,l:1});
+  if(!raf)raf=requestAnimationFrame(draw);
+});
+function draw(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  P=P.filter(p=>p.l>0);R=R.filter(r=>r.l>0);
+  for(const r of R){r.r+=3.2;r.l-=.045;cx.globalAlpha=Math.max(r.l,0);cx.strokeStyle='#00d4ff';cx.lineWidth=2;cx.shadowBlur=0;cx.beginPath();cx.arc(r.x,r.y,r.r,0,6.283);cx.stroke()}
+  for(const p of P){
+    p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy=p.vy*.96-.03;p.l-=.018;p.a+=.15;
+    cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=12;
+    if(p.q){cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillRect(-p.r,-p.r,p.r*2,p.r*2);cx.restore()}
+    else{cx.beginPath();cx.arc(p.x,p.y,p.r*.8,0,6.283);cx.fill()}
+  }
+  raf=(P.length||R.length)?requestAnimationFrame(draw):0;
+  if(!raf)cx.clearRect(0,0,cv.width,cv.height);
+}
+
+/* ===== PEMUTAR MUSIK ===== */
+const PLAYLIST=[
+  {url:'https://files.catbox.moe/mop5fb.mp3',title:'Astaga Bercanda',artist:'Akbar Chalay, Mingse',cover:'https://files.catbox.moe/zs5i8p.jpeg'},
+  {url:'https://files.catbox.moe/vt9fpk.mp3',title:'MMG (My Mine Gueh)',artist:'Naykilla',cover:'https://files.catbox.moe/yk4h41.jpg'},
+  {url:'https://files.catbox.moe/dhqzba.mp3',title:'Emang Boleh?',artist:'Akbar Chalay, Remora Xian',cover:'https://files.catbox.moe/j172dh.jpeg'},
+  {url:'https://files.catbox.moe/drvget.mp3',title:'Teh Hijau',artist:'Tulus',cover:'https://files.catbox.moe/b9tr74.png'},
+  {url:'https://files.catbox.moe/q9e5zn.mp3',title:'everything u are',artist:'Hindia',cover:'https://files.catbox.moe/1f13wv.png'}
+];
+const au=$('musicAudio'),W=$('musicWidget'),TG=$('musicToggle'),PN=$('musicPanel'),LST=$('musicPlaylist');
+let cur=0,playing=false,shuf=false,rep=false;
+const fmt=s=>isNaN(s)?'0:00':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const covHTML=s=>I('music')+(s.cover?`<img src="${s.cover}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:'');
+LST.insertAdjacentHTML('beforeend',PLAYLIST.map((s,i)=>`<li data-i="${i}"><span class="n"><em>${i+1}</em>${I('play','f')}</span><span class="cv">${covHTML(s)}</span><span class="mi"><b>${s.title}</b><small>${s.artist}</small></span><span class="eq"><s></s><s></s><s></s></span></li>`).join(''));
+function setPlaying(b){
+  playing=b;W.classList.toggle('playing',b);TG.classList.toggle('playing',b);PN.classList.toggle('pl',b);
+  $('musicPlay').innerHTML=I(b?'pause':'play','f');
+}
+function loadSong(i){
+  const s=PLAYLIST[i];if(!s)return;cur=i;au.src=s.url;
+  $('musicTitle').textContent=s.title;$('musicArtist').textContent=s.artist||'Unknown Artist';
+  $('musicCover').innerHTML=covHTML(s);
+  LST.querySelectorAll('li').forEach((li,k)=>li.classList.toggle('on',k===i));
+  $('musicProgressFill').style.width='0';$('musicCurrent').textContent='0:00';$('musicDuration').textContent='0:00';
+}
+function playAudio(){au.play().then(()=>setPlaying(true)).catch(e=>{console.warn('Play error:',e);setPlaying(false)})}
+function pauseAudio(){au.pause();setPlaying(false)}
+const togglePlay=()=>playing?pauseAudio():playAudio();
+function step(d){
+  let n=(cur+d+PLAYLIST.length)%PLAYLIST.length;
+  if(shuf&&PLAYLIST.length>1)do{n=Math.floor(Math.random()*PLAYLIST.length)}while(n===cur);
+  loadSong(n);playAudio();
+}
+$('musicPlay').onclick=e=>{e.stopPropagation();togglePlay()};
+$('musicNext').onclick=e=>{e.stopPropagation();step(1)};
+$('musicPrev').onclick=e=>{e.stopPropagation();if(au.currentTime>3)au.currentTime=0;else step(-1)};
+$('musicShuf').onclick=e=>{shuf=!shuf;e.currentTarget.classList.toggle('on',shuf)};
+$('musicRep').onclick=e=>{rep=!rep;e.currentTarget.classList.toggle('on',rep)};
+$('musicClose').onclick=e=>{e.stopPropagation();PN.classList.remove('open')};
+LST.querySelectorAll('li').forEach(li=>li.addEventListener('click',e=>{e.stopPropagation();const i=+li.dataset.i;if(i===cur&&au.src){togglePlay()}else{loadSong(i);playAudio()}}));
+au.addEventListener('timeupdate',()=>{if(au.duration){$('musicProgressFill').style.width=au.currentTime/au.duration*100+'%';$('musicCurrent').textContent=fmt(au.currentTime);$('musicDuration').textContent=fmt(au.duration)}});
+au.addEventListener('loadedmetadata',()=>{$('musicDuration').textContent=fmt(au.duration)});
+au.addEventListener('ended',()=>{if(rep){au.currentTime=0;playAudio()}else step(1)});
+$('musicProgressBar').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration});
+$('musicVol').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),v=Math.min(Math.max((e.clientX-r.left)/r.width,0),1);au.volume=v;$('musicVolF').style.width=v*100+'%'});
+
+/* Tombol bulat: geser atau klik untuk buka/tutup panel */
+let sx=0,sy=0,wx=0,wy=0,down=false,drag=false;
+function placePanel(){
+  const r=W.getBoundingClientRect();
+  PN.classList.toggle('l',r.left+30<innerWidth/2);
+  PN.classList.toggle('b',r.top+30<innerHeight/2);
+}
+TG.addEventListener('pointerdown',e=>{
+  e.preventDefault();down=true;drag=false;sx=e.clientX;sy=e.clientY;
+  const r=W.getBoundingClientRect();wx=r.left;wy=r.top;
+  W.style.bottom='auto';W.style.right='auto';W.style.left=wx+'px';W.style.top=wy+'px';
+  TG.setPointerCapture(e.pointerId);
+});
+TG.addEventListener('pointermove',e=>{
+  if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(!drag&&Math.hypot(dx,dy)>8)drag=true;if(!drag)return;
+  W.style.left=Math.max(0,Math.min(wx+dx,innerWidth-W.offsetWidth))+'px';
+  W.style.top=Math.max(0,Math.min(wy+dy,innerHeight-W.offsetHeight))+'px';
+  if(PN.classList.contains('open'))placePanel();
+});
+TG.addEventListener('pointerup',()=>{
+  if(!down)return;down=false;
+  if(!drag){placePanel();PN.classList.toggle('open')}
+  drag=false;
+});
+TG.addEventListener('pointercancel',()=>{down=false;drag=false});
+document.addEventListener('click',e=>{if(!W.contains(e.target))PN.classList.remove('open')});
+loadSong(0);setPlaying(false);
+
+/* Fungsi bawaan untuk membuka ChatBot (tidak diubah) */
+function bukaChatBot() {
+    const rootId = "JotformAgent-01a0dd9683c07000847a823f4ac7a930e20f";
+    const agentRoot = document.getElementById(rootId);
+    if (agentRoot) {
+        let tombolBawaan = agentRoot.querySelector('button') || agentRoot.querySelector('[role="button"]');
+        if (!tombolBawaan && agentRoot.tagName === 'BUTTON') tombolBawaan = agentRoot;
+        if (!tombolBawaan) {
+            tombolBawaan = document.querySelector('.jotform-agent-button') || document.querySelector('[id^="JotformAgent-"] button');
+        }
+        if (tombolBawaan) tombolBawaan.click();
+        else console.warn("Tombol bawaan ChatBot tidak ditemukan. Pastikan script Noupe sudah termuat sepenuhnya.");
+    } else {
+        console.warn("Elemen root ChatBot belum dibuat. Tunggu beberapa saat atau pastikan script berjalan.");
+    }
+}
 </script>
 
 <script src='https://www.noupe.com/embed/01a0dd9683c07000847a823f4ac7a930e20f.js'></script>
-
-<script>
-    function bukaChatBot() {
-        // ID elemen root yang dibuat oleh script Noupe
-        const rootId = "JotformAgent-01a0dd9683c07000847a823f4ac7a930e20f";
-        const agentRoot = document.getElementById(rootId);
-
-        if (agentRoot) {
-            // Mencari tombol bawaan (biasanya berupa button atau div dengan role button)
-            // Kita coba cari elemen yang bisa diklik di dalam root tersebut.
-            // Biasanya Jotform Agent menaruh tombolnya di dalam root atau di sebelahnya.
-            
-            // Opsi 1: Jika tombol ada di dalam root
-            let tombolBawaan = agentRoot.querySelector('button') || agentRoot.querySelector('[role="button"]');
-            
-            // Opsi 2: Jika tombol berada tepat di elemen root itu sendiri
-            if (!tombolBawaan && agentRoot.tagName === 'BUTTON') {
-                tombolBawaan = agentRoot;
-            }
-
-            // Opsi 3: Jika tombol ada di luar root (sibling), kita cari berdasarkan class umum Jotform
-            if (!tombolBawaan) {
-                tombolBawaan = document.querySelector('.jotform-agent-button') || 
-                               document.querySelector('[id^="JotformAgent-"] button');
-            }
-
-            if (tombolBawaan) {
-                tombolBawaan.click(); // Memicu klik pada tombol bawaan
-            } else {
-                console.warn("Tombol bawaan ChatBot tidak ditemukan. Pastikan script Noupe sudah termuat sepenuhnya.");
-            }
-        } else {
-            console.warn("Elemen root ChatBot belum dibuat. Tunggu beberapa saat atau pastikan script berjalan.");
-        }
-    }
-</script>
-    
 </body>
 </html>
